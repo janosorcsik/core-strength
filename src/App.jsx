@@ -1,0 +1,161 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, m } from "framer-motion";
+import { EXERCISES, CATEGORY_META } from "./data/exercises.js";
+import ExerciseView from "./components/ExerciseView.jsx";
+
+const CATEGORY_ORDER = [
+  "core",
+  "dumbbell",
+  "posture",
+  "lowerback",
+  "mobility",
+  "recovery",
+];
+
+function Sidebar({ activeId, onSelect, pillId }) {
+  return (
+    <>
+      <header className="px-3">
+        <h1 className="font-display text-sm font-semibold tracking-tight text-balance text-neutral-100">
+          Core Strength
+        </h1>
+        <p className="mt-0.5 text-xs text-neutral-500">
+          Core training &amp; posture fixes
+        </p>
+      </header>
+
+      <nav className="mt-5">
+        {CATEGORY_ORDER.map((cat, ci) => (
+          <section key={cat} className={ci > 0 ? "mt-10" : ""}>
+            <h2 className="px-3 pb-2 text-xs text-neutral-500">
+              {CATEGORY_META[cat].label}
+            </h2>
+            <ul>
+              {EXERCISES.flatMap((e) => {
+                if (e.category !== cat) return [];
+                const isActive = e.id === activeId;
+                return (
+                  <li key={e.id}>
+                    <button
+                      type="button"
+                      onClick={() => onSelect(e.id)}
+                      aria-current={isActive ? "true" : undefined}
+                      data-active={isActive || undefined}
+                      className="relative w-full rounded-lg px-3 py-2 text-left text-sm text-neutral-400 transition-[color,background-color,scale] duration-150 ease-out hover:text-neutral-100 not-data-active:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96 data-active:font-medium data-active:text-neutral-100"
+                    >
+                      {isActive && (
+                        <m.span
+                          layoutId={pillId}
+                          layoutDependency={activeId}
+                          className="absolute inset-0 rounded-lg bg-white/10"
+                          transition={{
+                            type: "spring",
+                            duration: 0.35,
+                            bounce: 0,
+                          }}
+                        />
+                      )}
+                      <span className="relative">{e.name}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+export default function App() {
+  const [activeId, setActiveId] = useState(EXERCISES[0].id);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const active = EXERCISES.find((e) => e.id === activeId);
+
+  useEffect(() => {
+    document.title = `${active.name} – Core Strength`;
+    window.scrollTo(0, 0);
+  }, [active]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  return (
+    <div className="min-h-dvh lg:flex">
+      <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-white/10 bg-neutral-950/90 px-3 py-2 backdrop-blur lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={menuOpen}
+          className="flex size-10 items-center justify-center rounded-lg text-neutral-400 transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/5 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96"
+        >
+          <svg
+            viewBox="0 0 16 16"
+            className="size-4 fill-current"
+            aria-hidden="true"
+          >
+            <path d="M1 3h14v1.5H1V3Zm0 4.25h14v1.5H1v-1.5Zm0 4.25h14V13H1v-1.5Z" />
+          </svg>
+        </button>
+        <span className="font-display text-sm font-semibold tracking-tight text-neutral-100">
+          Core Strength
+        </span>
+      </header>
+
+      <aside className="hidden [scrollbar-width:thin] border-r border-white/10 px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto">
+        <Sidebar
+          activeId={activeId}
+          onSelect={setActiveId}
+          pillId="nav-active"
+        />
+      </aside>
+
+      <AnimatePresence initial={false}>
+        {menuOpen && (
+          <>
+            <m.div
+              key="backdrop"
+              className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMenuOpen(false)}
+            />
+            <m.aside
+              key="drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Navigation"
+              className="fixed inset-y-0 left-0 z-50 w-72 [scrollbar-width:thin] overflow-y-auto border-r border-white/10 bg-neutral-950/90 px-3 py-5 backdrop-blur lg:hidden"
+              initial={{ transform: "translateX(-100%)" }}
+              animate={{ transform: "translateX(0px)" }}
+              exit={{ transform: "translateX(-100%)" }}
+              transition={{ type: "spring", duration: 0.35, bounce: 0 }}
+            >
+              <Sidebar
+                activeId={activeId}
+                onSelect={(id) => {
+                  setActiveId(id);
+                  setMenuOpen(false);
+                }}
+                pillId="nav-active-drawer"
+              />
+            </m.aside>
+          </>
+        )}
+      </AnimatePresence>
+
+      <main className="mx-auto w-full max-w-3xl flex-1 px-(--page-px) py-12 [--page-px:--spacing(4)] lg:[--page-px:--spacing(10)]">
+        <ExerciseView key={active.id} exercise={active} />
+      </main>
+    </div>
+  );
+}
