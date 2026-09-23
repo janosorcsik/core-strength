@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { EXERCISES, CATEGORY_META } from "./data/exercises.js";
 import ExerciseView from "./components/ExerciseView.jsx";
@@ -12,13 +12,22 @@ const CATEGORY_ORDER = [
   "recovery",
 ];
 
+// The active exercise lives in the URL hash (#dead-bug) so it survives
+// reloads, can be bookmarked, and works with the Back button.
+function idFromHash() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  return EXERCISES.some((e) => e.id === id) ? id : EXERCISES[0].id;
+}
+
+const DESKTOP_QUERY = "(min-width: 64rem)";
+
 function Sidebar({ activeId, onSelect, pillId }) {
   return (
     <>
       <header className="px-3">
-        <h1 className="font-display text-sm font-semibold tracking-tight text-balance text-neutral-100">
+        <p className="font-display text-sm font-semibold tracking-tight text-balance text-neutral-100">
           Core Strength
-        </h1>
+        </p>
         <p className="mt-0.5 text-xs text-neutral-500">
           Core training &amp; posture fixes
         </p>
@@ -69,28 +78,69 @@ function Sidebar({ activeId, onSelect, pillId }) {
 }
 
 export default function App() {
-  const [activeId, setActiveId] = useState(EXERCISES[0].id);
+  const [activeId, setActiveId] = useState(idFromHash);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef(null);
+  const drawerRef = useRef(null);
   const active = EXERCISES.find((e) => e.id === activeId);
+
+  const select = (id) => {
+    if (id !== activeId) window.location.hash = id;
+  };
+
+  useEffect(() => {
+    const onHashChange = () => setActiveId(idFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   useEffect(() => {
     document.title = `${active.name} – Core Strength`;
     window.scrollTo(0, 0);
   }, [active]);
 
+  // The drawer only exists below the lg breakpoint; close it if the window
+  // grows past it, otherwise the inert page behind it would stay locked.
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => {
+      if (mq.matches) setMenuOpen(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   useEffect(() => {
     if (!menuOpen) return;
+    const drawer = drawerRef.current;
+    const menuButton = menuButtonRef.current;
+    const target =
+      drawer?.querySelector("[aria-current]") ??
+      drawer?.querySelector("button");
+    target?.focus({ preventScroll: true });
+
+    const root = document.documentElement;
+    root.style.overflow = "hidden";
+
     const onKey = (e) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      root.style.overflow = "";
+      menuButton?.focus({ preventScroll: true });
+    };
   }, [menuOpen]);
 
   return (
     <div className="min-h-dvh lg:flex">
-      <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-white/10 bg-neutral-950/90 px-3 py-2 backdrop-blur lg:hidden">
+      <header
+        inert={menuOpen}
+        className="sticky top-0 z-30 flex items-center gap-2 border-b border-white/10 bg-neutral-950/90 px-3 py-2 backdrop-blur lg:hidden"
+      >
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
@@ -111,11 +161,7 @@ export default function App() {
       </header>
 
       <aside className="hidden [scrollbar-width:thin] border-r border-white/10 px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto">
-        <Sidebar
-          activeId={activeId}
-          onSelect={setActiveId}
-          pillId="nav-active"
-        />
+        <Sidebar activeId={activeId} onSelect={select} pillId="nav-active" />
       </aside>
 
       <AnimatePresence initial={false}>
@@ -131,6 +177,7 @@ export default function App() {
             />
             <m.aside
               key="drawer"
+              ref={drawerRef}
               role="dialog"
               aria-modal="true"
               aria-label="Navigation"
@@ -143,7 +190,7 @@ export default function App() {
               <Sidebar
                 activeId={activeId}
                 onSelect={(id) => {
-                  setActiveId(id);
+                  select(id);
                   setMenuOpen(false);
                 }}
                 pillId="nav-active-drawer"
@@ -153,7 +200,10 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      <main className="mx-auto w-full max-w-3xl flex-1 px-(--page-px) py-12 [--page-px:--spacing(4)] lg:[--page-px:--spacing(10)]">
+      <main
+        inert={menuOpen}
+        className="mx-auto w-full max-w-3xl flex-1 px-(--page-px) py-12 [--page-px:--spacing(4)] lg:[--page-px:--spacing(10)]"
+      >
         <ExerciseView key={active.id} exercise={active} />
       </main>
     </div>

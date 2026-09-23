@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { m } from "framer-motion";
 import {
   CATEGORY_META,
@@ -50,11 +50,19 @@ function Item({ i, children, className = "" }) {
 function Video({ videoId, title }) {
   const [playing, setPlaying] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const iframeRef = useRef(null);
+
+  // The play button unmounts when clicked; hand focus to the player so
+  // keyboard users aren't dropped back at the top of the page.
+  useEffect(() => {
+    if (playing) iframeRef.current?.focus();
+  }, [playing]);
 
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-neutral-900">
       {playing ? (
         <iframe
+          ref={iframeRef}
           className="h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
           title={title}
@@ -99,9 +107,9 @@ export default function ExerciseView({ exercise }) {
       <section>
         <Item i={0}>
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-balance text-white">
+            <h1 className="font-display text-3xl font-bold tracking-tight text-balance text-white">
               {exercise.name}
-            </h2>
+            </h1>
             {exercise.equipment.map((e) => (
               <span
                 key={e}
@@ -173,10 +181,10 @@ export default function ExerciseView({ exercise }) {
       </section>
 
       {exercise.video && (
-        <Section i={1}>
-          <h3 className="mb-3 text-xs text-neutral-500 lowercase">
+        <Section i={2}>
+          <h2 className="mb-3 text-xs text-neutral-500 lowercase">
             Demonstration
-          </h3>
+          </h2>
           <Video
             key={exercise.video}
             videoId={exercise.video}
@@ -195,10 +203,10 @@ export default function ExerciseView({ exercise }) {
         </Section>
       )}
 
-      <Section i={2}>
-        <h3 className="mb-3 text-xs text-neutral-500 lowercase">
+      <Section i={3}>
+        <h2 className="mb-3 text-xs text-neutral-500 lowercase">
           How to do it
-        </h3>
+        </h2>
         <div className="-mx-(--page-px) border-y border-white/10 px-(--page-px) lg:mx-0 lg:px-0">
           <table className="w-full text-base">
             <tbody className="divide-y divide-white/10">
@@ -217,8 +225,8 @@ export default function ExerciseView({ exercise }) {
         </div>
       </Section>
 
-      <Section i={3}>
-        <h3 className="mb-3 text-xs text-neutral-500 lowercase">Form tips</h3>
+      <Section i={4}>
+        <h2 className="mb-3 text-xs text-neutral-500 lowercase">Form tips</h2>
         <ul className="flex flex-col gap-2.5">
           {exercise.tips.map((tip) => (
             <li key={tip} className="flex gap-2.5 text-base leading-7">
@@ -234,10 +242,10 @@ export default function ExerciseView({ exercise }) {
       </Section>
 
       {exercise.feelsLike && (
-        <Section i={4}>
-          <h3 className="mb-3 text-xs text-neutral-500 lowercase">
+        <Section i={5}>
+          <h2 className="mb-3 text-xs text-neutral-500 lowercase">
             Where you should feel it
-          </h3>
+          </h2>
           <p className="max-w-prose text-base leading-7 text-pretty text-neutral-300">
             {sup(exercise.feelsLike)}
           </p>
@@ -245,10 +253,10 @@ export default function ExerciseView({ exercise }) {
       )}
 
       {(exercise.regression || exercise.progression) && (
-        <Section i={5}>
-          <h3 className="mb-3 text-xs text-neutral-500 lowercase">
+        <Section i={6}>
+          <h2 className="mb-3 text-xs text-neutral-500 lowercase">
             Easier / harder
-          </h3>
+          </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {exercise.regression && (
               <div className="rounded-xl bg-emerald-600/10 px-4 py-3">
@@ -271,7 +279,7 @@ export default function ExerciseView({ exercise }) {
       )}
 
       {exercise.safety && (
-        <Section i={6}>
+        <Section i={7}>
           <div className="flex gap-3 rounded-xl bg-amber-400/10 px-4 py-3">
             <span
               className="flex h-lh shrink-0 items-center text-xs"
