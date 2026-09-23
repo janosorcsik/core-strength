@@ -14,6 +14,30 @@
 //   regression  – how to make it easier if it's too hard
 //   safety      – contraindication / warning note
 
+/** @typedef {"core" | "dumbbell" | "posture" | "lowerback" | "mobility" | "recovery"} Category */
+/** @typedef {"bodyweight" | "dumbbells" | "roller" | "ball" | "stick"} Equipment */
+
+/**
+ * @typedef {object} Exercise
+ * @property {string} id
+ * @property {string} name
+ * @property {Category} category
+ * @property {Equipment[]} equipment
+ * @property {string[]} target
+ * @property {string} video
+ * @property {string} summary
+ * @property {string[]} steps
+ * @property {string} guidance
+ * @property {string} frequency
+ * @property {string} breathing
+ * @property {string} feelsLike
+ * @property {string} progression
+ * @property {string} regression
+ * @property {string} safety
+ * @property {string[]} tips
+ */
+
+/** @type {Record<Category, { label: string, blurb: string }>} */
 export const CATEGORY_META = {
   core: {
     label: "Core",
@@ -38,6 +62,7 @@ export const CATEGORY_META = {
   },
 };
 
+/** @type {Record<Equipment, string>} */
 export const EQUIPMENT_LABEL = {
   bodyweight: "Bodyweight",
   dumbbells: "Dumbbells",
@@ -69,8 +94,14 @@ export const MUSCLE_GLOSSARY = {
   "Rotator cuff": "Four small muscles that stabilize the shoulder joint.",
   "Deep neck flexors":
     "Small muscles at the front of the neck that counteract forward-head posture.",
+  Suboccipitals:
+    "Small muscles at the base of the skull that tighten when the head juts forward.",
   "Thoracic spine":
     "The mid-back — twelve vertebrae that stiffen with desk work.",
+  "Lumbar spine":
+    "The lower back — five vertebrae that take the brunt of long sitting.",
+  "Front delts":
+    "Front of the shoulder; often tight in desk workers and pulls the shoulders forward.",
   "Rear delts":
     "Back of the shoulder; usually weak compared to the front in desk workers.",
   Pecs: "Chest muscles; when tight they pull the shoulders forward.",
@@ -86,6 +117,7 @@ export const MUSCLE_GLOSSARY = {
   Calves: "Back of the lower leg — propels every running and walking stride.",
 };
 
+/** @type {Exercise[]} */
 export const EXERCISES = [
   // ── Core (bodyweight) ────────────────────────────────────────────────
   {
@@ -103,8 +135,8 @@ export const EXERCISES = [
       "Squeeze your glutes and pull your belly button gently toward your spine.",
       "Hold the position, keeping your neck long and gaze at the floor.",
     ],
-    guidance: "3 sets of 20−40 second holds. Rest 45 seconds between sets.",
-    frequency: "3−4× per week; fits any core day.",
+    guidance: "3 sets of 20–40 second holds. Rest 45 seconds between sets.",
+    frequency: "3–4× per week; fits any core day.",
     breathing: "Breathe slowly and steadily — never hold your breath.",
     feelsLike:
       "A deep, even burn across your abs. It should never ache in your lower back — if it does, reset your hips or shorten the hold.",
@@ -135,7 +167,7 @@ export const EXERCISES = [
       "Reach your top arm to the ceiling or rest it on your hip.",
       "Hold, then switch sides.",
     ],
-    guidance: "3 sets of 15−30 seconds per side.",
+    guidance: "3 sets of 15–30 seconds per side.",
     frequency:
       "3× per week — it’s part of the McGill Big-3, the classic back-friendly core trio.",
     breathing: "Steady breathing; brace your obliques on each exhale.",
@@ -168,7 +200,7 @@ export const EXERCISES = [
       "Slowly lower your right arm overhead and extend your left leg until both hover above the floor.",
       "Return to start and repeat on the opposite side.",
     ],
-    guidance: "3 sets of 8−10 reps per side, moving slowly.",
+    guidance: "3 sets of 8–10 reps per side, moving slowly.",
     frequency:
       "Daily if you like — it’s low-stress and ideal for desk workers.",
     breathing: "Exhale as you extend, inhale as you return.",
@@ -201,8 +233,8 @@ export const EXERCISES = [
       "Extend your right arm forward and left leg back until both are level with your torso.",
       "Pause, return, and switch sides.",
     ],
-    guidance: "3 sets of 8−10 reps per side.",
-    frequency: "3−4× per week — another member of the McGill Big-3.",
+    guidance: "3 sets of 8–10 reps per side.",
+    frequency: "3–4× per week — another member of the McGill Big-3.",
     breathing: "Exhale as you extend, inhale as you return.",
     feelsLike:
       "Glute and mid-back work while your torso fights to stay level. No pinching in the lower back.",
@@ -232,8 +264,8 @@ export const EXERCISES = [
       "Form a straight line from knees to shoulders at the top.",
       "Lower with control and repeat.",
     ],
-    guidance: "3 sets of 12−15 reps.",
-    frequency: "3−4× per week; daily is fine for desk-bound hips.",
+    guidance: "3 sets of 12–15 reps.",
+    frequency: "3–4× per week; daily is fine for desk-bound hips.",
     breathing: "Exhale as you lift, inhale as you lower.",
     feelsLike:
       "A squeeze in your glutes and work in your hamstrings. Cramping hamstrings or a pinching low back mean you’re driving from the wrong place.",
@@ -264,8 +296,8 @@ export const EXERCISES = [
       "Brace your core and sit your hips down between your heels, keeping your chest tall.",
       "Descend until thighs are near parallel, then drive up through your heels.",
     ],
-    guidance: "3 sets of 8−12 reps.",
-    frequency: "2−3× per week with a rest day in between.",
+    guidance: "3 sets of 8–12 reps.",
+    frequency: "2–3× per week with a rest day in between.",
     breathing: "Inhale on the way down, exhale as you stand up.",
     feelsLike:
       "Effort in your thighs and glutes with weight spread evenly across your feet. Knees may work hard, but they shouldn’t hurt.",
@@ -297,7 +329,7 @@ export const EXERCISES = [
     ],
     guidance: "3 sets of 8 reps per side.",
     frequency:
-      "2−3× per week, in place of (not on top of) the bodyweight version.",
+      "2–3× per week, in place of (not on top of) the bodyweight version.",
     breathing: "Exhale as you extend the leg, inhale to return.",
     feelsLike:
       "A stronger version of the dead-bug tension — abs working hard to keep the back flat under load.",
@@ -328,9 +360,9 @@ export const EXERCISES = [
       "Turn around and repeat, then switch the weight to the other hand.",
     ],
     guidance:
-      "3 rounds of 20−30 steps per side (or 30-second holds if space is tight).",
+      "3 rounds of 20–30 steps per side (or 30-second holds if space is tight).",
     frequency:
-      "2−3× per week — it’s the same anti-lean skill you use when the dog pulls the leash.",
+      "2–3× per week — it’s the same anti-lean skill you use when the dog pulls the leash.",
     breathing: "Breathe steadily while keeping your core tight.",
     feelsLike:
       "The side opposite the weight working hard to keep you perfectly vertical.",
@@ -360,7 +392,7 @@ export const EXERCISES = [
       "Lean back slightly to about 45° and brace your core.",
       "Rotate your torso to touch the weight toward one side, then the other.",
     ],
-    guidance: "3 sets of 10−12 total twists (5−6 per side).",
+    guidance: "3 sets of 10–12 total twists (5–6 per side).",
     frequency: "2× per week is plenty.",
     breathing: "Exhale on each rotation, inhale back to center.",
     feelsLike:
@@ -390,8 +422,8 @@ export const EXERCISES = [
       "Pull both dumbbells toward your ribs, squeezing your shoulder blades together.",
       "Lower with control and repeat.",
     ],
-    guidance: "3 sets of 10−12 reps.",
-    frequency: "2−3× per week — a key antidote to desk shoulders.",
+    guidance: "3 sets of 10–12 reps.",
+    frequency: "2–3× per week — a key antidote to desk shoulders.",
     breathing: "Exhale as you row up, inhale as you lower.",
     feelsLike:
       "Shoulder blades squeezing together, with the effort between and below them — not in your lower back.",
@@ -424,7 +456,7 @@ export const EXERCISES = [
       "Slowly slide your arms up overhead, keeping contact with the wall.",
       "Lower back to the start with control.",
     ],
-    guidance: "2−3 sets of 8−10 slow reps.",
+    guidance: "2–3 sets of 8–10 slow reps.",
     frequency: "Daily — ideal between meetings.",
     breathing: "Exhale as you slide up, inhale as you lower.",
     feelsLike:
@@ -445,7 +477,7 @@ export const EXERCISES = [
     name: "Chin Tucks",
     category: "posture",
     equipment: ["bodyweight"],
-    target: ["Deep neck flexors", "Upper neck"],
+    target: ["Deep neck flexors", "Suboccipitals"],
     video: "ekJzJTnd43s",
     summary: "Counters the forward-head posture caused by looking at screens.",
     steps: [
@@ -454,7 +486,7 @@ export const EXERCISES = [
       "Feel a lengthening at the back of your neck.",
       "Hold briefly, then release forward.",
     ],
-    guidance: "2−3 sets of 10 reps, holding 3−5 seconds each.",
+    guidance: "2–3 sets of 10 reps, holding 3–5 seconds each.",
     frequency: "Daily — a few times during the workday is even better.",
     breathing: "Exhale gently as you tuck.",
     feelsLike:
@@ -475,7 +507,7 @@ export const EXERCISES = [
     name: "Cat-Cow",
     category: "posture",
     equipment: ["bodyweight"],
-    target: ["Spinal mobility", "Erector spinae", "Abdominals"],
+    target: ["Erector spinae", "Rectus abdominis", "Lumbar spine"],
     video: "xyNwxiuERXc",
     summary:
       "Mobilizes a stiff spine and relieves the tension of prolonged sitting.",
@@ -485,7 +517,7 @@ export const EXERCISES = [
       "Cat: round your spine toward the ceiling and tuck your chin and tailbone.",
       "Flow smoothly between the two.",
     ],
-    guidance: "2 sets of 8−10 slow cycles.",
+    guidance: "2 sets of 8–10 slow cycles.",
     frequency: "Daily — a great morning reset or pre-workout warm-up.",
     breathing: "Inhale into Cow, exhale into Cat.",
     feelsLike:
@@ -506,7 +538,7 @@ export const EXERCISES = [
     name: "Thoracic Extension",
     category: "posture",
     equipment: ["roller"],
-    target: ["Thoracic spine", "Mid-back mobility"],
+    target: ["Thoracic spine", "Pecs"],
     video: "dBdlv1sv144",
     summary:
       "Uses the foam roller to restore the upper-back extension lost to slouching.",
@@ -516,7 +548,7 @@ export const EXERCISES = [
       "Gently arch back over the roller, opening your chest.",
       "Return to neutral; move the roller to a slightly different spot and repeat.",
     ],
-    guidance: "1−2 sets of 8−10 gentle extensions.",
+    guidance: "1–2 sets of 8–10 gentle extensions.",
     frequency: "Daily, or at least after every long desk session.",
     breathing: "Inhale as you extend back, exhale as you return.",
     feelsLike:
@@ -546,7 +578,7 @@ export const EXERCISES = [
       "Shift your weight gently forward until you feel a stretch at the front of the back hip.",
       "Hold, then switch legs.",
     ],
-    guidance: "2 rounds of 20−30 second holds per side.",
+    guidance: "2 rounds of 20–30 second holds per side.",
     frequency: "Daily — the single best antidote to a chair-bound day.",
     breathing: "Breathe slowly and relax deeper on each exhale.",
     feelsLike:
@@ -567,7 +599,7 @@ export const EXERCISES = [
     name: "Doorway Chest Stretch",
     category: "posture",
     equipment: ["bodyweight"],
-    target: ["Pecs", "Front deltoids"],
+    target: ["Pecs", "Front delts"],
     video: "bZ-eaBPOGiM",
     summary: "Opens the tight chest muscles that pull your shoulders forward.",
     steps: [
@@ -576,7 +608,7 @@ export const EXERCISES = [
       "Rotate your chest away from that arm until you feel a stretch across the chest.",
       "Hold, then switch sides.",
     ],
-    guidance: "2 rounds of 20−30 second holds per side.",
+    guidance: "2 rounds of 20–30 second holds per side.",
     frequency: "Daily, especially after long laptop sessions.",
     breathing: "Breathe slowly, softening into the stretch on each exhale.",
     feelsLike:
@@ -609,7 +641,7 @@ export const EXERCISES = [
       "Lift your head and shoulders just a few centimeters as one rigid unit, without bending the neck or lower back.",
       "Hold about 10 seconds, lower slowly, and swap the bent leg halfway through the set.",
     ],
-    guidance: "3 sets of 4−5 holds of ~10 seconds.",
+    guidance: "3 sets of 4–5 holds of ~10 seconds.",
     frequency: "Daily is fine — it was designed for backs that hurt.",
     breathing:
       "Keep breathing throughout the hold — don’t brace by trapping air.",
@@ -640,13 +672,13 @@ export const EXERCISES = [
       "Let your lower back relax into the arch — no muscle effort below the waist.",
       "Lower slowly and repeat in a smooth rhythm.",
     ],
-    guidance: "2−3 sets of 8−10 slow press-ups.",
+    guidance: "2–3 sets of 8–10 slow press-ups.",
     frequency:
       "Daily — even several short sessions a day during a flare-up, if it eases symptoms.",
     breathing: "Exhale as you press up, inhale as you lower.",
     feelsLike:
       "Pressure or stretch in the lower back that eases — or moves toward the spine — with each rep. Pain moving further down the leg is your stop signal.",
-    progression: "Straighter arms and a relaxed 2−3 second hold at the top.",
+    progression: "Straighter arms and a relaxed 2–3 second hold at the top.",
     regression: "Prop up on forearms only (sphinx position) instead of hands.",
     safety:
       "If it pushes pain further down your leg instead of toward your back, stop and get assessed by a professional.",
@@ -671,7 +703,7 @@ export const EXERCISES = [
       "Walk your hands forward and rest your forehead on the floor.",
       "Relax your whole back and breathe into it.",
     ],
-    guidance: "2−3 holds of 30−60 seconds.",
+    guidance: "2–3 holds of 30–60 seconds.",
     frequency:
       "Daily — perfect between exercises or as an end-of-day wind-down.",
     breathing: "Slow, deep belly breaths — feel the lower back expand.",
@@ -703,7 +735,7 @@ export const EXERCISES = [
       "Keep the other foot on the floor and your back relaxed.",
       "Hold, release slowly, and switch legs.",
     ],
-    guidance: "2−3 holds of 20−30 seconds per side.",
+    guidance: "2–3 holds of 20–30 seconds per side.",
     frequency: "Daily — it even works in bed before getting up.",
     breathing: "Exhale to draw the knee gently closer.",
     feelsLike:
@@ -723,7 +755,7 @@ export const EXERCISES = [
     name: "Supine Lumbar Rotation",
     category: "lowerback",
     equipment: ["bodyweight"],
-    target: ["Erector spinae", "Obliques", "Spinal mobility"],
+    target: ["Erector spinae", "Obliques", "Lumbar spine"],
     video: "VK75m-l3RSY",
     summary:
       "Gentle rotation that unlocks a stiff lower back after long sitting.",
@@ -733,7 +765,7 @@ export const EXERCISES = [
       "Rest at the bottom for a breath or two.",
       "Bring the knees back up and repeat to the other side.",
     ],
-    guidance: "8−10 slow reps per side, or 20-second holds at the bottom.",
+    guidance: "8–10 slow reps per side, or 20-second holds at the bottom.",
     frequency: "Daily — lovely as an evening wind-down on the floor.",
     breathing: "Exhale as the knees lower toward the floor.",
     feelsLike:
@@ -766,7 +798,7 @@ export const EXERCISES = [
       "Lean toward the wall until the calf stretches, and hold.",
       "Repeat with the back knee slightly bent to reach the lower calf, then switch legs.",
     ],
-    guidance: "2 rounds of 20−30 seconds per leg, straight-knee and bent-knee.",
+    guidance: "2 rounds of 20–30 seconds per leg, straight-knee and bent-knee.",
     frequency: "Daily, and always after runs.",
     breathing: "Relax and breathe slowly, deepening on exhales.",
     feelsLike:
@@ -795,9 +827,9 @@ export const EXERCISES = [
       "Hinge forward from the hips with a flat back until the stretch appears.",
       "Hold, then switch legs.",
     ],
-    guidance: "2 rounds of 20−30 seconds per leg.",
+    guidance: "2 rounds of 20–30 seconds per leg.",
     frequency:
-      "Daily, or at least 4−5× per week — tight hamstrings and back pain are close friends.",
+      "Daily, or at least 4–5× per week — tight hamstrings and back pain are close friends.",
     breathing: "Slow breathing; sink slightly deeper on each exhale.",
     feelsLike:
       "Down the back of the raised thigh — not behind the knee, and never a nervy tingle.",
@@ -827,8 +859,8 @@ export const EXERCISES = [
       "Lift both knees through the middle and rotate them to the other side.",
       "Settle into the new 90/90 position, then keep alternating slowly.",
     ],
-    guidance: "2 sets of 8−10 slow switches.",
-    frequency: "4−5× per week; a great warm-up before runs or leg work.",
+    guidance: "2 sets of 8–10 slow switches.",
+    frequency: "4–5× per week; a great warm-up before runs or leg work.",
     breathing: "Exhale during each switch.",
     feelsLike:
       "Deep rotation work and stretch around the hips — outer glute on the front leg, groin on the back leg.",
@@ -859,12 +891,12 @@ export const EXERCISES = [
       "Return and repeat; move the foot back a little once it gets easy.",
     ],
     guidance: "2 sets of 10 slow reps per ankle.",
-    frequency: "4−5× per week, and before every squat session.",
+    frequency: "4–5× per week, and before every squat session.",
     breathing: "Steady, easy breathing.",
     feelsLike:
       "A stretch deep in the back of the ankle and lower calf. The front of the ankle should feel motion, not pinching.",
     progression:
-      "Move the foot farther from the wall, and hold the knee at the wall for 2−3 seconds.",
+      "Move the foot farther from the wall, and hold the knee at the wall for 2–3 seconds.",
     regression: "Start with the toes nearly touching the wall.",
     safety:
       "A pinching block at the front of the ankle is not a stretch — shorten the range if you feel one.",
@@ -889,7 +921,7 @@ export const EXERCISES = [
       "Hold with level hips and a soft standing knee.",
       "Switch legs and repeat.",
     ],
-    guidance: "3 holds of 20−30 seconds per leg.",
+    guidance: "3 holds of 20–30 seconds per leg.",
     frequency: "Daily — while brushing your teeth is the classic time slot.",
     breathing: "Relaxed, normal breathing — don’t hold it.",
     feelsLike:
@@ -921,7 +953,7 @@ export const EXERCISES = [
       "Push through your feet to roll slowly from the mid-back up to the shoulders.",
       "Pause on any tight spots for a few breaths.",
     ],
-    guidance: "1−2 minutes of slow rolling.",
+    guidance: "1–2 minutes of slow rolling.",
     frequency: "Daily if you like — right after work is ideal.",
     breathing: "Breathe deeply, exhaling on tender spots.",
     feelsLike:
@@ -952,8 +984,8 @@ export const EXERCISES = [
       "Roll slowly along the side of your ribcage from the armpit toward the mid-back.",
       "Switch sides and repeat.",
     ],
-    guidance: "45−60 seconds per side.",
-    frequency: "2−3× per week, or after any upper-body session.",
+    guidance: "45–60 seconds per side.",
+    frequency: "2–3× per week, or after any upper-body session.",
     breathing: "Slow, deep breaths throughout.",
     feelsLike:
       "Tender pressure along the side of the ribcage that dulls with slow breaths.",
@@ -982,8 +1014,8 @@ export const EXERCISES = [
       "Slowly roll in small circles to find tender spots.",
       "Rest on each spot for several breaths, then switch sides.",
     ],
-    guidance: "45−60 seconds per side.",
-    frequency: "3−4× per week — great after long sitting days or a run.",
+    guidance: "45–60 seconds per side.",
+    frequency: "3–4× per week — great after long sitting days or a run.",
     breathing: "Exhale slowly into each tight spot to help it release.",
     feelsLike:
       "A deep, dull ache-that-feels-good in the glute, easing as you rest on it.",
@@ -994,7 +1026,7 @@ export const EXERCISES = [
     safety:
       "If you get sciatic tingling down the leg, move the ball away from that spot.",
     tips: [
-      "Cross the same-side ankle over the opposite knee for deeper access.",
+      "Shift the ball a little at a time rather than rolling in big sweeps.",
       "Keep the pressure tolerable — never sharp.",
       "Move slowly and stay relaxed.",
     ],
@@ -1014,8 +1046,8 @@ export const EXERCISES = [
       "Rest your weight onto it and make small, slow circles.",
       "Pause on tender spots for a few breaths, then switch sides.",
     ],
-    guidance: "45−60 seconds per side.",
-    frequency: "3−4× per week, after runs or long desk days.",
+    guidance: "45–60 seconds per side.",
+    frequency: "3–4× per week, after runs or long desk days.",
     breathing: "Slow exhales into the tender spots.",
     feelsLike:
       "A concentrated, dull tenderness on a surprisingly small spot that fades over the hold.",
@@ -1045,8 +1077,8 @@ export const EXERCISES = [
       "Lift your hips and roll slowly from the ankle to just below the knee.",
       "Rotate the leg in and out to reach the inner and outer calf, then switch legs.",
     ],
-    guidance: "45−60 seconds per calf.",
-    frequency: "After every run; 2−3× per week otherwise.",
+    guidance: "45–60 seconds per calf.",
+    frequency: "After every run; 2–3× per week otherwise.",
     breathing: "Relaxed breathing; exhale on tender spots.",
     feelsLike:
       "Firm, tolerable pressure; tight bands soften after a few slow passes.",
@@ -1077,13 +1109,13 @@ export const EXERCISES = [
       "Repeat on the calf, rolling from the ankle up to below the knee.",
       "Switch legs and repeat.",
     ],
-    guidance: "30−45 seconds per muscle, per leg.",
-    frequency: "After runs and long walks; 2−3× per week otherwise.",
+    guidance: "30–45 seconds per muscle, per leg.",
+    frequency: "After runs and long walks; 2–3× per week otherwise.",
     breathing: "Steady, relaxed breathing.",
     feelsLike:
       "Firm, fully controllable pressure along the muscle; tight bands soften with repeated passes.",
     progression:
-      "Slower passes with more pressure, dwelling 20−30 seconds on knots.",
+      "Slower passes with more pressure, dwelling 20–30 seconds on knots.",
     regression: "Lighter pressure and shorter sessions.",
     safety: "Never roll the back of the knee or directly over the shin bone.",
     tips: [

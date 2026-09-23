@@ -9,6 +9,7 @@
     "format": "prettier --write .",
     "lint": "oxlint",
     "preview": "vite preview",
+    "test": "node --test tests/",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
