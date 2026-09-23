@@ -24,5 +24,3 @@ export function sup(text) {
     return TOKEN_RE.test(part) ? <sup key={i}>{toAscii(part)}</sup> : part;
   });
 }
-
-
