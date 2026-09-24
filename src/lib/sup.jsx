@@ -1,5 +1,5 @@
-// Unicode superscripts (², ³, ⁿ…) render from fallback fonts in Mona Sans /
-// Geist Mono, which looks off. Render them as real <sup> digits instead so
+// Unicode superscripts (², ³, ⁿ…) render from fallback fonts in Mona Sans,
+// which looks off. Render them as real <sup> digits instead so
 // every glyph comes from the same font.
 //
 // The × (multiply) glyph is also handled here: Mona Sans draws it small — its

@@ -28,7 +28,7 @@ function Sidebar({ activeId, onSelect, pillId }) {
         <p className="font-display text-sm font-semibold tracking-tight text-balance text-foreground">
           Core Strength
         </p>
-        <p className="mt-0.5 text-xs text-foreground-subtle">
+        <p className="mt-1 text-xs text-foreground-subtle">
           Core training &amp; posture fixes
         </p>
       </header>
@@ -50,7 +50,7 @@ function Sidebar({ activeId, onSelect, pillId }) {
                       onClick={() => onSelect(e.id)}
                       aria-current={isActive ? "true" : undefined}
                       data-active={isActive || undefined}
-                      className="relative w-full rounded-lg px-3 py-2 text-left text-sm text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:text-foreground not-data-active:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96 data-active:font-medium data-active:text-foreground"
+                      className="relative w-full rounded-lg px-3 py-2 text-left text-sm text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:text-foreground not-data-active:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white data-active:font-medium data-active:text-foreground motion-safe:active:scale-96"
                     >
                       {isActive && (
                         <m.span
@@ -145,7 +145,7 @@ export default function App() {
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
-          className="flex size-10 items-center justify-center rounded-lg text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96"
+          className="flex size-10 items-center justify-center rounded-lg text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:active:scale-96"
         >
           <svg
             viewBox="0 0 16 16"

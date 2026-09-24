@@ -2,7 +2,6 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { LazyMotion, MotionConfig, domMax } from "framer-motion";
 import "@fontsource-variable/mona-sans/wght.css";
-import "@fontsource-variable/geist-mono/wght.css";
 import "./styles.css";
 import App from "./App.jsx";
 
