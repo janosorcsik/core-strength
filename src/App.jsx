@@ -25,10 +25,10 @@ function Sidebar({ activeId, onSelect, pillId }) {
   return (
     <>
       <header className="px-3">
-        <p className="font-display text-sm font-semibold tracking-tight text-balance text-neutral-100">
+        <p className="font-display text-sm font-semibold tracking-tight text-balance text-foreground">
           Core Strength
         </p>
-        <p className="mt-0.5 text-xs text-neutral-500">
+        <p className="mt-0.5 text-xs text-foreground-subtle">
           Core training &amp; posture fixes
         </p>
       </header>
@@ -36,7 +36,7 @@ function Sidebar({ activeId, onSelect, pillId }) {
       <nav className="mt-5">
         {CATEGORY_ORDER.map((cat, ci) => (
           <section key={cat} className={ci > 0 ? "mt-10" : ""}>
-            <h2 className="px-3 pb-2 text-xs text-neutral-500">
+            <h2 className="px-3 pb-2 text-xs text-foreground-subtle">
               {CATEGORY_META[cat].label}
             </h2>
             <ul>
@@ -50,7 +50,7 @@ function Sidebar({ activeId, onSelect, pillId }) {
                       onClick={() => onSelect(e.id)}
                       aria-current={isActive ? "true" : undefined}
                       data-active={isActive || undefined}
-                      className="relative w-full rounded-lg px-3 py-2 text-left text-sm text-neutral-400 transition-[color,background-color,scale] duration-150 ease-out hover:text-neutral-100 not-data-active:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96 data-active:font-medium data-active:text-neutral-100"
+                      className="relative w-full rounded-lg px-3 py-2 text-left text-sm text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:text-foreground not-data-active:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96 data-active:font-medium data-active:text-foreground"
                     >
                       {isActive && (
                         <m.span
@@ -137,7 +137,7 @@ export default function App() {
     <div className="min-h-dvh lg:flex">
       <header
         inert={menuOpen}
-        className="sticky top-0 z-30 flex items-center gap-2 border-b border-white/10 bg-neutral-950/90 px-3 py-2 backdrop-blur lg:hidden"
+        className="sticky top-0 z-30 flex items-center gap-2 border-b border-white/10 bg-surface/90 px-3 py-2 backdrop-blur lg:hidden"
       >
         <button
           ref={menuButtonRef}
@@ -145,7 +145,7 @@ export default function App() {
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
-          className="flex size-10 items-center justify-center rounded-lg text-neutral-400 transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/5 hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96"
+          className="flex size-10 items-center justify-center rounded-lg text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96"
         >
           <svg
             viewBox="0 0 16 16"
@@ -155,12 +155,12 @@ export default function App() {
             <path d="M1 3h14v1.5H1V3Zm0 4.25h14v1.5H1v-1.5Zm0 4.25h14V13H1v-1.5Z" />
           </svg>
         </button>
-        <span className="font-display text-sm font-semibold tracking-tight text-neutral-100">
+        <span className="font-display text-sm font-semibold tracking-tight text-foreground">
           Core Strength
         </span>
       </header>
 
-      <aside className="hidden [scrollbar-width:thin] border-r border-white/10 px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto">
+      <aside className="hidden scrollbar-thin border-r border-white/10 px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto">
         <Sidebar activeId={activeId} onSelect={select} pillId="nav-active" />
       </aside>
 
@@ -181,7 +181,7 @@ export default function App() {
               role="dialog"
               aria-modal="true"
               aria-label="Navigation"
-              className="fixed inset-y-0 left-0 z-50 w-72 [scrollbar-width:thin] overflow-y-auto border-r border-white/10 bg-neutral-950/90 px-3 py-5 backdrop-blur lg:hidden"
+              className="fixed inset-y-0 left-0 z-50 w-72 scrollbar-thin overflow-y-auto border-r border-white/10 bg-surface/90 px-3 py-5 backdrop-blur lg:hidden"
               initial={{ transform: "translateX(-100%)" }}
               animate={{ transform: "translateX(0px)" }}
               exit={{ transform: "translateX(-100%)" }}

@@ -5,6 +5,60 @@
   --font-display: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
+  /* App color tokens */
+  --color-foreground: var(--color-neutral-100);
+  --color-foreground-secondary: var(--color-neutral-300);
+  --color-foreground-muted: var(--color-neutral-400);
+  --color-foreground-subtle: var(--color-neutral-500);
+  --color-surface: var(--color-neutral-950);
+  --color-surface-raised: var(--color-neutral-900);
+  --color-badge-blue: color-mix(
+    in oklab,
+    var(--color-blue-600) 15%,
+    transparent
+  );
+  --color-badge-blue-text: var(--color-blue-300);
+  --color-badge-violet: color-mix(
+    in oklab,
+    var(--color-violet-600) 15%,
+    transparent
+  );
+  --color-badge-violet-text: var(--color-violet-300);
+  --color-callout-easier: color-mix(
+    in oklab,
+    var(--color-emerald-600) 10%,
+    transparent
+  );
+  --color-callout-easier-title: var(--color-emerald-300);
+  --color-callout-easier-text: color-mix(
+    in oklab,
+    var(--color-emerald-200) 80%,
+    transparent
+  );
+  --color-callout-harder: color-mix(
+    in oklab,
+    var(--color-blue-600) 10%,
+    transparent
+  );
+  --color-callout-harder-title: var(--color-blue-300);
+  --color-callout-harder-text: color-mix(
+    in oklab,
+    var(--color-blue-200) 80%,
+    transparent
+  );
+  --color-callout-safety: color-mix(
+    in oklab,
+    var(--color-amber-400) 10%,
+    transparent
+  );
+  --color-callout-safety-icon: var(--color-amber-400);
+  --color-callout-safety-title: var(--color-amber-300);
+  --color-callout-safety-text: color-mix(
+    in oklab,
+    var(--color-amber-200) 80%,
+    transparent
+  );
+
   /* Type scale with computed line-heights on the 4px grid (Compass). */
   --text-sm: 0.875rem;
   --text-sm--line-height: calc(1.25 / 0.875);

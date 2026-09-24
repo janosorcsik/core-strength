@@ -59,7 +59,7 @@ function Video({ videoId, title }) {
   }, [playing]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-neutral-900">
+    <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-surface-raised">
       {playing ? (
         <iframe
           ref={iframeRef}
@@ -113,13 +113,13 @@ export default function ExerciseView({ exercise }) {
             {exercise.equipment.map((e) => (
               <span
                 key={e}
-                className="rounded-md bg-blue-600/15 px-2 py-0.5 text-xs text-blue-300 lowercase"
+                className="rounded-md bg-badge-blue px-2 py-0.5 text-xs text-badge-blue-text lowercase"
               >
                 {EQUIPMENT_LABEL[e]}
               </span>
             ))}
           </div>
-          <p className="mt-1.5 text-base text-pretty text-neutral-400">
+          <p className="mt-1.5 text-base text-pretty text-foreground-muted">
             {CATEGORY_META[exercise.category].label}
           </p>
         </Item>
@@ -127,28 +127,28 @@ export default function ExerciseView({ exercise }) {
         <Item i={0.7}>
           <dl className="-mx-(--page-px) mt-5 divide-y divide-white/10 border-y border-white/10 px-(--page-px) text-sm lg:mx-0 lg:px-0">
             <div className="flex items-baseline">
-              <dt className="w-28 shrink-0 py-3 text-neutral-500 lowercase">
+              <dt className="w-28 shrink-0 py-3 text-foreground-subtle lowercase">
                 Guidance
               </dt>
-              <dd className="flex-1 py-3 leading-6 text-neutral-300">
+              <dd className="flex-1 py-3 leading-6 text-foreground-secondary">
                 {sup(exercise.guidance)}
               </dd>
             </div>
             {exercise.frequency && (
               <div className="flex items-baseline">
-                <dt className="w-28 shrink-0 py-3 text-neutral-500 lowercase">
+                <dt className="w-28 shrink-0 py-3 text-foreground-subtle lowercase">
                   Frequency
                 </dt>
-                <dd className="flex-1 py-3 leading-6 text-neutral-300">
+                <dd className="flex-1 py-3 leading-6 text-foreground-secondary">
                   {sup(exercise.frequency)}
                 </dd>
               </div>
             )}
             <div className="flex items-baseline">
-              <dt className="w-28 shrink-0 py-3 text-neutral-500 lowercase">
+              <dt className="w-28 shrink-0 py-3 text-foreground-subtle lowercase">
                 Breathing
               </dt>
-              <dd className="flex-1 py-3 leading-6 text-neutral-300">
+              <dd className="flex-1 py-3 leading-6 text-foreground-secondary">
                 {sup(exercise.breathing)}
               </dd>
             </div>
@@ -156,7 +156,7 @@ export default function ExerciseView({ exercise }) {
         </Item>
 
         <Item i={1.3}>
-          <div className="mt-5 max-w-prose text-base leading-7 text-pretty text-neutral-300">
+          <div className="mt-5 max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
             <p>{sup(exercise.summary)}</p>
           </div>
           <div className="mt-3 flex flex-wrap gap-1.5">
@@ -166,9 +166,9 @@ export default function ExerciseView({ exercise }) {
                 <span
                   key={t}
                   title={def}
-                  className={`rounded-md bg-violet-600/15 px-2 py-0.5 text-xs text-violet-300 lowercase ${
+                  className={`rounded-md bg-badge-violet px-2 py-0.5 text-xs text-badge-violet-text lowercase ${
                     def
-                      ? "cursor-help underline decoration-violet-300/50 decoration-dotted underline-offset-2"
+                      ? "cursor-help underline decoration-badge-violet-text/50 decoration-dotted underline-offset-2"
                       : ""
                   }`}
                 >
@@ -182,7 +182,7 @@ export default function ExerciseView({ exercise }) {
 
       {exercise.video && (
         <Section i={2}>
-          <h2 className="mb-3 text-xs text-neutral-500 lowercase">
+          <h2 className="mb-3 text-xs text-foreground-subtle lowercase">
             Demonstration
           </h2>
           <Video
@@ -195,7 +195,7 @@ export default function ExerciseView({ exercise }) {
               href={`https://www.youtube.com/watch?v=${exercise.video}`}
               target="_blank"
               rel="noreferrer"
-              className="relative text-xs text-neutral-100 underline decoration-white/30 underline-offset-2 transition-colors duration-150 before:absolute before:-inset-x-2 before:-inset-y-3 hover:decoration-white/60"
+              className="relative text-xs text-foreground underline decoration-white/30 underline-offset-2 transition-colors duration-150 before:absolute before:-inset-x-2 before:-inset-y-3 hover:decoration-white/60"
             >
               Watch on YouTube ↗
             </a>
@@ -204,7 +204,7 @@ export default function ExerciseView({ exercise }) {
       )}
 
       <Section i={3}>
-        <h2 className="mb-3 text-xs text-neutral-500 lowercase">
+        <h2 className="mb-3 text-xs text-foreground-subtle lowercase">
           How to do it
         </h2>
         <div className="-mx-(--page-px) border-y border-white/10 px-(--page-px) lg:mx-0 lg:px-0">
@@ -212,10 +212,10 @@ export default function ExerciseView({ exercise }) {
             <tbody className="divide-y divide-white/10">
               {exercise.steps.map((step, i) => (
                 <tr key={step}>
-                  <td className="w-12 py-3 align-baseline font-mono text-sm text-neutral-400 tabular-nums">
+                  <td className="w-12 py-3 align-baseline font-mono text-sm text-foreground-muted tabular-nums">
                     {i + 1}.
                   </td>
-                  <td className="py-3 align-baseline leading-7 text-pretty text-neutral-300">
+                  <td className="py-3 align-baseline leading-7 text-pretty text-foreground-secondary">
                     <div className="max-w-prose">{sup(step)}</div>
                   </td>
                 </tr>
@@ -226,14 +226,16 @@ export default function ExerciseView({ exercise }) {
       </Section>
 
       <Section i={4}>
-        <h2 className="mb-3 text-xs text-neutral-500 lowercase">Form tips</h2>
+        <h2 className="mb-3 text-xs text-foreground-subtle lowercase">
+          Form tips
+        </h2>
         <ul className="flex flex-col gap-2.5">
           {exercise.tips.map((tip) => (
             <li key={tip} className="flex gap-2.5 text-base leading-7">
               <span className="flex h-lh shrink-0 items-center" aria-hidden>
-                <span className="size-1.5 rounded-full bg-neutral-500" />
+                <span className="size-1.5 rounded-full bg-foreground-subtle" />
               </span>
-              <p className="max-w-prose text-pretty text-neutral-300">
+              <p className="max-w-prose text-pretty text-foreground-secondary">
                 {sup(tip)}
               </p>
             </li>
@@ -243,10 +245,10 @@ export default function ExerciseView({ exercise }) {
 
       {exercise.feelsLike && (
         <Section i={5}>
-          <h2 className="mb-3 text-xs text-neutral-500 lowercase">
+          <h2 className="mb-3 text-xs text-foreground-subtle lowercase">
             Where you should feel it
           </h2>
-          <p className="max-w-prose text-base leading-7 text-pretty text-neutral-300">
+          <p className="max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
             {sup(exercise.feelsLike)}
           </p>
         </Section>
@@ -254,22 +256,26 @@ export default function ExerciseView({ exercise }) {
 
       {(exercise.regression || exercise.progression) && (
         <Section i={6}>
-          <h2 className="mb-3 text-xs text-neutral-500 lowercase">
+          <h2 className="mb-3 text-xs text-foreground-subtle lowercase">
             Easier / harder
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {exercise.regression && (
-              <div className="rounded-xl bg-emerald-600/10 px-4 py-3">
-                <p className="text-xs text-emerald-300 lowercase">Too hard?</p>
-                <p className="mt-1.5 text-base leading-7 text-pretty text-emerald-200/80">
+              <div className="rounded-xl bg-callout-easier px-4 py-3">
+                <p className="text-xs text-callout-easier-title lowercase">
+                  Too hard?
+                </p>
+                <p className="mt-1.5 text-base leading-7 text-pretty text-callout-easier-text">
                   {sup(exercise.regression)}
                 </p>
               </div>
             )}
             {exercise.progression && (
-              <div className="rounded-xl bg-blue-600/10 px-4 py-3">
-                <p className="text-xs text-blue-300 lowercase">Too easy?</p>
-                <p className="mt-1.5 text-base leading-7 text-pretty text-blue-200/80">
+              <div className="rounded-xl bg-callout-harder px-4 py-3">
+                <p className="text-xs text-callout-harder-title lowercase">
+                  Too easy?
+                </p>
+                <p className="mt-1.5 text-base leading-7 text-pretty text-callout-harder-text">
                   {sup(exercise.progression)}
                 </p>
               </div>
@@ -280,18 +286,23 @@ export default function ExerciseView({ exercise }) {
 
       {exercise.safety && (
         <Section i={7}>
-          <div className="flex gap-3 rounded-xl bg-amber-400/10 px-4 py-3">
+          <div className="flex gap-3 rounded-xl bg-callout-safety px-4 py-3">
             <span
               className="flex h-lh shrink-0 items-center text-xs"
               aria-hidden
             >
-              <svg viewBox="0 0 16 16" className="size-4 fill-amber-400">
+              <svg
+                viewBox="0 0 16 16"
+                className="size-4 fill-callout-safety-icon"
+              >
                 <path d="M8 1.5 15 14H1L8 1.5Zm-.75 5v4h1.5v-4h-1.5Zm0 5v1.5h1.5V11.5h-1.5Z" />
               </svg>
             </span>
             <div>
-              <p className="text-xs text-amber-300 lowercase">Safety</p>
-              <p className="mt-1 max-w-prose text-base leading-7 text-pretty text-amber-200/80">
+              <p className="text-xs text-callout-safety-title lowercase">
+                Safety
+              </p>
+              <p className="mt-1 max-w-prose text-base leading-7 text-pretty text-callout-safety-text">
                 {sup(exercise.safety)}
               </p>
             </div>
