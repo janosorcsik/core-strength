@@ -1,31 +1,84 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
+    system-ui, sans-serif;
 
-  /* App color tokens */
-  --color-foreground: var(--color-neutral-100);
-  --color-foreground-secondary: var(--color-neutral-300);
-  --color-foreground-muted: var(--color-neutral-400);
-  /* Lighter than neutral-500 so small text clears 4.5:1 on the surface. */
-  --color-foreground-subtle: oklch(60% 0 0);
-  --color-surface: var(--color-neutral-950);
-  --color-surface-raised: var(--color-neutral-900);
+  --color-foreground: var(--label);
+  --color-foreground-secondary: var(--label-secondary);
+  --color-foreground-subtle: var(--label-tertiary);
+  --color-background: var(--bg);
+  --color-fill: var(--fill);
+  --color-fill-strong: var(--fill-strong);
+  --color-separator: var(--separator);
+  --color-sys-blue: var(--sys-blue);
 
-  /* Type scale with computed line-heights on the 4px grid (Compass). */
-  --text-sm: 0.875rem;
-  --text-sm--line-height: calc(1.25 / 0.875);
-  --text-base: 1rem;
-  --text-base--line-height: calc(1.5 / 1);
-  --text-lg: 1.125rem;
-  --text-lg--line-height: calc(1.75 / 1.125);
-  --text-xl: 1.25rem;
-  --text-xl--line-height: calc(1.75 / 1.25);
-  --text-2xl: 1.5rem;
-  --text-2xl--line-height: calc(2 / 1.5);
-  --text-3xl: 2rem;
-  --text-3xl--line-height: calc(2.5 / 2);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --radius-lg: 0.625rem;
+
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: calc(1.25 / 0.9375);
+  --text-base: 1.0625rem;
+  --text-base--line-height: calc(1.5 / 1.0625);
+  --text-2xl: 2.125rem;
+  --text-2xl--line-height: calc(2.5 / 2.125);
+}
+
+:root {
+  color-scheme: light dark;
+  accent-color: var(--sys-blue);
+  scrollbar-color: var(--fill-strong) transparent;
+  --bg: light-dark(#ffffff, #1c1c1e);
+  --label: light-dark(#000000, #ffffff);
+  --label-secondary: light-dark(rgb(60 60 67 / 0.72), rgb(235 235 245 / 0.72));
+  --label-tertiary: light-dark(rgb(60 60 67 / 0.6), rgb(235 235 245 / 0.6));
+  --fill: light-dark(rgb(120 120 128 / 0.12), rgb(120 120 128 / 0.2));
+  --fill-strong: light-dark(rgb(120 120 128 / 0.2), rgb(120 120 128 / 0.32));
+  --separator: light-dark(rgb(60 60 67 / 0.2), rgb(150 150 160 / 0.28));
+  --sys-blue: light-dark(#007aff, #0a84ff);
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--label);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--sys-blue) 30%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition-timing-function: var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Superscripts rendered as real digits – sized and raised manually so they
@@ -36,12 +89,4 @@ sup {
   vertical-align: baseline;
   position: relative;
   top: -0.45em;
-}
-
-/* The × glyph is drawn small in Mona Sans — its arm tips end level with the
-   crossbar of "4", so "4×" reads as one stroke. Enlarge it from its optical
-   center. */
-.times {
-  display: inline-block;
-  transform: scale(1.25);
 }

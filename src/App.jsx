@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
 import { EXERCISES, CATEGORY_META } from "./data/exercises.js";
 import ExerciseView from "./components/ExerciseView.jsx";
 
@@ -21,14 +20,14 @@ function idFromHash() {
 
 const DESKTOP_QUERY = "(min-width: 64rem)";
 
-function Sidebar({ activeId, onSelect, pillId }) {
+function Sidebar({ activeId, onNavigate = undefined }) {
   return (
     <>
       <header className="px-3">
-        <p className="font-display text-sm font-semibold tracking-tight text-balance text-foreground">
+        <p className="text-sm font-semibold tracking-tight text-balance text-foreground">
           Core Strength
         </p>
-        <p className="mt-1 text-xs text-foreground-subtle">
+        <p className="mt-1 text-sm text-foreground-subtle">
           Core training &amp; posture fixes
         </p>
       </header>
@@ -36,7 +35,7 @@ function Sidebar({ activeId, onSelect, pillId }) {
       <nav className="mt-5">
         {CATEGORY_ORDER.map((cat, ci) => (
           <section key={cat} className={ci > 0 ? "mt-10" : ""}>
-            <h2 className="px-3 pb-2 text-xs text-foreground-subtle">
+            <h2 className="px-3 pb-2 text-sm text-foreground-subtle">
               {CATEGORY_META[cat].label}
             </h2>
             <ul>
@@ -45,27 +44,15 @@ function Sidebar({ activeId, onSelect, pillId }) {
                 const isActive = e.id === activeId;
                 return (
                   <li key={e.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelect(e.id)}
-                      aria-current={isActive ? "true" : undefined}
+                    <a
+                      href={`#${e.id}`}
+                      onClick={onNavigate}
+                      aria-current={isActive ? "page" : undefined}
                       data-active={isActive || undefined}
-                      className="relative w-full rounded-lg px-3 py-2 text-left text-sm text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:text-foreground not-data-active:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white data-active:font-medium data-active:text-foreground motion-safe:active:scale-96"
+                      className="flex min-h-11 w-full items-center rounded-lg px-3 text-base text-foreground-secondary transition-colors duration-150 ease-out hover:text-foreground not-data-active:hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue data-active:bg-fill-strong data-active:font-medium data-active:text-foreground"
                     >
-                      {isActive && (
-                        <m.span
-                          layoutId={pillId}
-                          layoutDependency={activeId}
-                          className="absolute inset-0 rounded-lg bg-white/10"
-                          transition={{
-                            type: "spring",
-                            duration: 0.35,
-                            bounce: 0,
-                          }}
-                        />
-                      )}
-                      <span className="relative">{e.name}</span>
-                    </button>
+                      {e.name}
+                    </a>
                   </li>
                 );
               })}
@@ -82,11 +69,10 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
   const drawerRef = useRef(null);
-  const active = EXERCISES.find((e) => e.id === activeId);
-
-  const select = (id) => {
-    if (id !== activeId) window.location.hash = id;
-  };
+  const index = EXERCISES.findIndex((e) => e.id === activeId);
+  const active = EXERCISES[index];
+  const prev = EXERCISES[index - 1];
+  const next = EXERCISES[index + 1];
 
   useEffect(() => {
     const onHashChange = () => setActiveId(idFromHash());
@@ -135,9 +121,19 @@ export default function App() {
 
   return (
     <div className="min-h-dvh lg:flex">
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-fill focus:px-4 focus:py-3 focus:text-foreground"
+      >
+        Skip to content
+      </a>
       <header
         inert={menuOpen}
-        className="sticky top-0 z-30 flex items-center gap-2 border-b border-white/10 bg-surface/90 px-3 py-2 backdrop-blur lg:hidden"
+        className="sticky top-0 z-30 flex items-center gap-2 border-b border-separator bg-background px-3 py-2 lg:hidden"
       >
         <button
           ref={menuButtonRef}
@@ -145,7 +141,7 @@ export default function App() {
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
-          className="flex size-10 items-center justify-center rounded-lg text-foreground-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-white/5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-safe:active:scale-96"
+          className="flex size-11 items-center justify-center rounded-lg text-foreground-secondary transition-[color,background-color,scale] duration-150 ease-out hover:bg-fill hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
         >
           <svg
             viewBox="0 0 16 16"
@@ -155,56 +151,71 @@ export default function App() {
             <path d="M1 3h14v1.5H1V3Zm0 4.25h14v1.5H1v-1.5Zm0 4.25h14V13H1v-1.5Z" />
           </svg>
         </button>
-        <span className="font-display text-sm font-semibold tracking-tight text-foreground">
+        <span className="text-sm font-semibold tracking-tight text-foreground">
           Core Strength
         </span>
       </header>
 
-      <aside className="hidden scrollbar-thin border-r border-white/10 px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto">
-        <Sidebar activeId={activeId} onSelect={select} pillId="nav-active" />
+      <aside className="hidden border-r border-separator px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto">
+        <Sidebar activeId={activeId} />
       </aside>
 
-      <AnimatePresence initial={false}>
-        {menuOpen && (
-          <>
-            <m.div
-              key="backdrop"
-              className="fixed inset-0 z-40 bg-black/50 lg:hidden"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMenuOpen(false)}
-            />
-            <m.aside
-              key="drawer"
-              ref={drawerRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation"
-              className="fixed inset-y-0 left-0 z-50 w-72 scrollbar-thin overflow-y-auto border-r border-white/10 bg-surface/90 px-3 py-5 backdrop-blur lg:hidden"
-              initial={{ transform: "translateX(-100%)" }}
-              animate={{ transform: "translateX(0px)" }}
-              exit={{ transform: "translateX(-100%)" }}
-              transition={{ type: "spring", duration: 0.35, bounce: 0 }}
-            >
-              <Sidebar
-                activeId={activeId}
-                onSelect={(id) => {
-                  select(id);
-                  setMenuOpen(false);
-                }}
-                pillId="nav-active-drawer"
-              />
-            </m.aside>
-          </>
-        )}
-      </AnimatePresence>
+      <div
+        aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
+        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 lg:hidden ${
+          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+      <aside
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation"
+        inert={!menuOpen}
+        className={`fixed inset-y-0 left-0 z-50 w-72 overflow-y-auto border-r border-separator bg-background px-3 py-5 transition-all duration-300 lg:hidden ${
+          menuOpen ? "translate-x-0" : "invisible -translate-x-full"
+        }`}
+      >
+        <Sidebar activeId={activeId} onNavigate={() => setMenuOpen(false)} />
+      </aside>
 
       <main
+        id="main"
+        tabIndex={-1}
         inert={menuOpen}
-        className="mx-auto w-full max-w-3xl flex-1 px-(--page-px) py-12 [--page-px:--spacing(4)] lg:[--page-px:--spacing(10)]"
+        className="mx-auto w-full max-w-3xl flex-1 px-(--page-px) py-12 outline-none [--page-px:--spacing(4)] lg:[--page-px:--spacing(10)]"
       >
         <ExerciseView key={active.id} exercise={active} />
+        <nav
+          aria-label="Exercises"
+          className="mt-12 flex items-stretch justify-between gap-4"
+        >
+          {prev ? (
+            <a
+              href={`#${prev.id}`}
+              className="flex min-h-11 flex-col rounded-lg px-3 py-2 hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
+            >
+              <span className="text-sm text-foreground-subtle">Previous</span>
+              <span className="text-base font-medium text-foreground">
+                {prev.name}
+              </span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a
+              href={`#${next.id}`}
+              className="flex min-h-11 flex-col rounded-lg px-3 py-2 text-right hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
+            >
+              <span className="text-sm text-foreground-subtle">Next</span>
+              <span className="text-base font-medium text-foreground">
+                {next.name}
+              </span>
+            </a>
+          )}
+        </nav>
       </main>
     </div>
   );

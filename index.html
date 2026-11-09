@@ -1,14 +1,22 @@
 <!doctype html>
-<html lang="en" class="scroll-pt-16 overflow-x-clip bg-surface scheme-dark">
+<html lang="en" class="scroll-pt-16 overflow-x-clip bg-background">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#1c1c1e"
+      media="(prefers-color-scheme: dark)"
+    />
     <title>Core Strength</title>
   </head>
-  <body
-    class="overflow-x-clip bg-surface text-foreground antialiased selection:bg-white/20"
-  >
+  <body class="overflow-x-clip bg-background text-foreground antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

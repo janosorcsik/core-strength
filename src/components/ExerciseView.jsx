@@ -20,7 +20,7 @@ function Video({ videoId, title }) {
   }, [playing]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-surface-raised">
+    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-fill">
       {playing ? (
         <iframe
           ref={iframeRef}
@@ -35,7 +35,7 @@ function Video({ videoId, title }) {
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Play video: ${title}`}
-          className="group relative block h-full w-full cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white"
+          className="group relative block h-full w-full cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sys-blue"
         >
           <img
             src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
@@ -46,7 +46,7 @@ function Video({ videoId, title }) {
             }`}
           />
           <span className="absolute inset-0 bg-black/20 transition-colors duration-150 group-hover:bg-black/10" />
-          <span className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 inset-ring inset-ring-white/15 backdrop-blur transition-transform duration-150 ease-out motion-safe:group-active:scale-96">
+          <span className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 inset-ring inset-ring-white/20">
             <svg
               viewBox="0 0 16 16"
               className="ml-0.5 size-5 fill-white"
@@ -60,7 +60,7 @@ function Video({ videoId, title }) {
       {/* Hairline over the media so the frame stays visible on any thumbnail. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-2xl inset-ring inset-ring-white/10"
+        className="pointer-events-none absolute inset-0 rounded-xl inset-ring inset-ring-separator"
       />
     </div>
   );
@@ -69,7 +69,9 @@ function Video({ videoId, title }) {
 function Fact({ label, children }) {
   return (
     <div className="flex items-baseline">
-      <dt className="w-28 shrink-0 py-3 text-foreground-subtle">{label}</dt>
+      <dt className="w-24 shrink-0 py-3 leading-6 text-foreground-subtle sm:w-28">
+        {label}
+      </dt>
       <dd className="max-w-prose flex-1 py-3 leading-6 text-foreground-secondary">
         {children}
       </dd>
@@ -79,7 +81,9 @@ function Fact({ label, children }) {
 
 function Heading({ children }) {
   return (
-    <h2 className="mb-3 text-base font-semibold text-foreground">{children}</h2>
+    <h2 className="mb-3 text-base font-semibold text-balance text-foreground">
+      {children}
+    </h2>
   );
 }
 
@@ -90,12 +94,12 @@ export default function ExerciseView({ exercise }) {
   ].join(" · ");
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-12">
       <section>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-balance wrap-break-word text-foreground">
+        <h1 className="text-2xl font-bold text-balance wrap-break-word text-foreground">
           {exercise.name}
         </h1>
-        <p className="mt-2 text-base text-pretty text-foreground-muted">
+        <p className="mt-2 text-base text-pretty text-foreground-secondary">
           {meta}
         </p>
 
@@ -103,31 +107,26 @@ export default function ExerciseView({ exercise }) {
           {sup(exercise.summary)}
         </p>
 
-        <dl className="-mx-(--page-px) mt-5 divide-y divide-white/10 border-y border-white/10 px-(--page-px) text-sm lg:mx-0 lg:px-0">
+        <dl className="-mx-(--page-px) mt-5 divide-y divide-separator border-y border-separator px-(--page-px) text-base lg:mx-0 lg:px-0">
           <Fact label="Guidance">{sup(exercise.guidance)}</Fact>
           {exercise.frequency && (
             <Fact label="Frequency">{sup(exercise.frequency)}</Fact>
           )}
           <Fact label="Breathing">{sup(exercise.breathing)}</Fact>
           <Fact label="Targets">
-            {exercise.target.map((t, i) => {
-              const def = MUSCLE_GLOSSARY[t];
-              return (
-                <span key={t}>
-                  {i > 0 && ", "}
-                  {def ? (
-                    <abbr
-                      title={def}
-                      className="cursor-help underline decoration-foreground-subtle decoration-dotted underline-offset-2"
-                    >
-                      {t}
-                    </abbr>
-                  ) : (
-                    t
+            <ul className="flex flex-col gap-2">
+              {exercise.target.map((t) => (
+                <li key={t}>
+                  <span className="font-medium text-foreground">{t}</span>
+                  {MUSCLE_GLOSSARY[t] && (
+                    <span className="text-foreground-secondary">
+                      {" – "}
+                      {MUSCLE_GLOSSARY[t]}
+                    </span>
                   )}
-                </span>
-              );
-            })}
+                </li>
+              ))}
+            </ul>
           </Fact>
         </dl>
       </section>
@@ -140,12 +139,12 @@ export default function ExerciseView({ exercise }) {
             videoId={exercise.video}
             title={`${exercise.name} demonstration`}
           />
-          <div className="mt-2 flex justify-end">
+          <div className="mt-3 flex justify-end">
             <a
               href={`https://www.youtube.com/watch?v=${exercise.video}`}
               target="_blank"
               rel="noreferrer"
-              className="relative rounded-sm text-xs text-foreground underline decoration-white/30 underline-offset-2 before:absolute before:-inset-x-2 before:-inset-y-3 hover:decoration-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:decoration-white"
+              className="relative rounded-sm text-sm text-sys-blue underline decoration-sys-blue/40 underline-offset-2 before:absolute before:-inset-x-2 before:-inset-y-3 hover:decoration-sys-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue active:decoration-sys-blue"
             >
               Watch on YouTube ↗
             </a>
@@ -164,22 +163,21 @@ export default function ExerciseView({ exercise }) {
 
       <section>
         <Heading>How to do it</Heading>
-        <div className="-mx-(--page-px) border-y border-white/10 px-(--page-px) lg:mx-0 lg:px-0">
-          <table className="w-full text-base">
-            <tbody className="divide-y divide-white/10">
-              {exercise.steps.map((step, i) => (
-                <tr key={step}>
-                  <td className="w-12 py-3 align-baseline text-sm text-foreground-muted tabular-nums">
-                    {i + 1}.
-                  </td>
-                  <td className="py-3 align-baseline leading-7 text-pretty text-foreground-secondary">
-                    <div className="max-w-prose">{sup(step)}</div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ol className="-mx-(--page-px) divide-y divide-separator border-y border-separator px-(--page-px) lg:mx-0 lg:px-0">
+          {exercise.steps.map((step, i) => (
+            <li key={step} className="flex py-3">
+              <span
+                aria-hidden
+                className="w-12 shrink-0 text-base leading-7 text-foreground-secondary tabular-nums"
+              >
+                {i + 1}.
+              </span>
+              <p className="max-w-prose leading-7 text-pretty text-foreground-secondary">
+                {sup(step)}
+              </p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section>
@@ -210,7 +208,7 @@ export default function ExerciseView({ exercise }) {
       {(exercise.regression || exercise.progression) && (
         <section>
           <Heading>Easier or harder</Heading>
-          <dl className="-mx-(--page-px) divide-y divide-white/10 border-y border-white/10 px-(--page-px) text-sm lg:mx-0 lg:px-0">
+          <dl className="-mx-(--page-px) divide-y divide-separator border-y border-separator px-(--page-px) text-base lg:mx-0 lg:px-0">
             {exercise.regression && (
               <Fact label="Easier">{sup(exercise.regression)}</Fact>
             )}
