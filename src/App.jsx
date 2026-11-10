@@ -20,16 +20,40 @@ function idFromHash() {
 
 const DESKTOP_QUERY = "(min-width: 64rem)";
 
-function Sidebar({ activeId, onNavigate = undefined }) {
+function Sidebar({ activeId, onClose = undefined }) {
   return (
     <>
-      <header className="px-3">
-        <p className="text-sm font-semibold tracking-tight text-balance text-foreground">
-          Core Strength
-        </p>
-        <p className="mt-1 text-sm text-foreground-subtle">
-          Core training &amp; posture fixes
-        </p>
+      <header
+        className={
+          onClose
+            ? "sticky top-0 z-10 -mx-3 flex items-center justify-between gap-1 bg-background px-6 pt-5 pb-3"
+            : "px-3"
+        }
+      >
+        <div>
+          <p className="text-sm font-semibold tracking-tight text-balance text-foreground">
+            Core Strength
+          </p>
+          <p className="mt-1 text-sm text-foreground-subtle">
+            Core training &amp; posture fixes
+          </p>
+        </div>
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="-mr-3 flex size-11 shrink-0 items-center justify-center rounded-lg text-foreground-secondary transition-colors duration-150 ease-out hover:bg-fill hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              className="size-4 fill-current"
+              aria-hidden="true"
+            >
+              <path d="M3.28 2.22 8 6.94l4.72-4.72 1.06 1.06L9.06 8l4.72 4.72-1.06 1.06L8 9.06l-4.72 4.72-1.06-1.06L6.94 8 2.22 3.28l1.06-1.06Z" />
+            </svg>
+          </button>
+        )}
       </header>
 
       <nav className="mt-5">
@@ -46,7 +70,7 @@ function Sidebar({ activeId, onNavigate = undefined }) {
                   <li key={e.id}>
                     <a
                       href={`#${e.id}`}
-                      onClick={onNavigate}
+                      onClick={onClose}
                       aria-current={isActive ? "page" : undefined}
                       data-active={isActive || undefined}
                       className="flex min-h-11 w-full items-center rounded-lg px-3 text-base text-foreground-secondary transition-colors duration-150 ease-out hover:text-foreground not-data-active:hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue data-active:bg-fill-strong data-active:font-medium data-active:text-foreground"
@@ -123,6 +147,7 @@ export default function App() {
     <div className="min-h-dvh lg:flex">
       <a
         href="#main"
+        inert={menuOpen}
         onClick={(e) => {
           e.preventDefault();
           document.getElementById("main")?.focus();
@@ -173,11 +198,15 @@ export default function App() {
         aria-modal="true"
         aria-label="Navigation"
         inert={!menuOpen}
-        className={`fixed inset-y-0 left-0 z-50 w-72 overflow-y-auto border-r border-separator bg-background px-3 py-5 transition-all duration-300 lg:hidden ${
-          menuOpen ? "translate-x-0" : "invisible -translate-x-full"
+        // Visibility only transitions on the way out. On the way in it must
+        // flip at once, or the drawer can't take focus when it opens.
+        className={`fixed inset-y-0 left-0 z-50 w-72 scroll-pt-20 overflow-y-auto border-r border-separator bg-background px-3 pb-5 duration-300 lg:hidden ${
+          menuOpen
+            ? "translate-x-0 transition-transform"
+            : "invisible -translate-x-full transition-all"
         }`}
       >
-        <Sidebar activeId={activeId} onNavigate={() => setMenuOpen(false)} />
+        <Sidebar activeId={activeId} onClose={() => setMenuOpen(false)} />
       </aside>
 
       <main
