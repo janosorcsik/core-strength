@@ -178,8 +178,7 @@ export const EXERCISES = [
     breathing: "Breathe steadily; brace your obliques on each exhale.",
     feelsLike:
       "You should feel it along the side of your waist, between ribs and hip. You shouldn’t feel anything sharp in the shoulder or lower back.",
-    progression:
-      "Straighten your legs and hold longer. Then lift your top leg.",
+    progression: "Hold longer, then lift your top leg.",
     regression:
       "Bend your knees and lift from the bottom knee instead of the feet.",
     safety:
@@ -206,7 +205,7 @@ export const EXERCISES = [
     feelsLike:
       "Deep tension low in the abs as your arm and leg extend, while your lower back stays flat on the floor.",
     progression:
-      "Extend the opposite arm and leg together, and count to 3 as you lower them.",
+      "Count to 3 as you lower, then pause for 2 seconds just above the floor.",
     regression:
       "Move only the legs (heel taps) and keep both arms resting on the floor.",
     safety:
@@ -409,7 +408,7 @@ export const EXERCISES = [
     feelsLike:
       "Your shoulder blades squeeze together, and you feel the effort between and below them. You shouldn’t feel it in your lower back.",
     progression:
-      "Pause 2 seconds at the top of each rep, or row one arm at a time.",
+      "Pause 2 seconds at the top of each rep, or take 3 seconds to lower.",
     regression:
       "Row one side at a time with your free hand braced on a chair or bed.",
     safety:
@@ -667,7 +666,7 @@ export const EXERCISES = [
     name: "Child’s Pose",
     category: "lowerback",
     equipment: ["bodyweight"],
-    target: ["Erector spinae", "Lats", "Hip flexors"],
+    target: ["Erector spinae", "Lats", "Glutes"],
     video: "kH12QrSGedM",
     summary: "A resting stretch that decompresses the lower back.",
     steps: [
