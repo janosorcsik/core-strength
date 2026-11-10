@@ -32,12 +32,12 @@
   scrollbar-color: var(--fill-strong) transparent;
   --bg: light-dark(#ffffff, #1c1c1e);
   --label: light-dark(#000000, #ffffff);
-  --label-secondary: light-dark(rgb(60 60 67 / 0.72), rgb(235 235 245 / 0.72));
-  --label-tertiary: light-dark(rgb(60 60 67 / 0.6), rgb(235 235 245 / 0.6));
+  --label-secondary: light-dark(rgb(60 60 67 / 0.86), rgb(235 235 245 / 0.72));
+  --label-tertiary: light-dark(rgb(60 60 67 / 0.74), rgb(235 235 245 / 0.6));
   --fill: light-dark(rgb(120 120 128 / 0.12), rgb(120 120 128 / 0.2));
   --fill-strong: light-dark(rgb(120 120 128 / 0.2), rgb(120 120 128 / 0.32));
   --separator: light-dark(rgb(60 60 67 / 0.2), rgb(150 150 160 / 0.28));
-  --sys-blue: light-dark(#007aff, #0a84ff);
+  --sys-blue: light-dark(#0071e3, #0a84ff);
 }
 
 html {
