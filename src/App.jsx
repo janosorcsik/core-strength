@@ -14,7 +14,7 @@ const CATEGORY_ORDER = [
 // The active exercise lives in the URL hash (#dead-bug) so it survives
 // reloads, can be bookmarked, and works with the Back button.
 function idFromHash() {
-  const id = decodeURIComponent(window.location.hash.slice(1));
+  const id = window.location.hash.slice(1);
   return EXERCISES.some((e) => e.id === id) ? id : EXERCISES[0].id;
 }
 
