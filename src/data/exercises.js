@@ -430,7 +430,7 @@ export const EXERCISES = [
     summary:
       "Opens a chest and shoulders that are tight from hunching over a desk.",
     steps: [
-      "Stand with your back, head, and hips against a wall, feet a few inches out.",
+      "Stand with your back, head, and hips against a wall, feet about 10 cm out.",
       "Raise your arms into a goalpost shape with the backs of your hands on the wall.",
       "Slowly slide your arms up overhead, keeping contact with the wall.",
       "Slowly lower your arms back to the start.",
@@ -628,7 +628,7 @@ export const EXERCISES = [
     safety:
       "Part of the McGill Big-3 for painful backs. Stop only if it reproduces your symptoms.",
     tips: [
-      "Think ‘lift the head an inch’, not ‘sit up’.",
+      "Think ‘lift the head a few centimeters’, not ‘sit up’.",
       "Don’t poke your chin forward. Keep your neck as rigid as your torso.",
     ],
   },
@@ -926,7 +926,7 @@ export const EXERCISES = [
     safety:
       "Roll the upper back only. Rolling directly on the lower back can make back pain worse.",
     tips: [
-      "Move slowly, about an inch per second.",
+      "Move slowly, about 2–3 cm per second.",
       "Keep your core lightly engaged for control.",
     ],
   },
@@ -1013,7 +1013,7 @@ export const EXERCISES = [
     safety:
       "Stay off the bony hip crest itself and away from the front-inner hip crease where you can feel a pulse.",
     tips: [
-      "The target is small. It sits about an inch below and outside the hip bone.",
+      "The target is small. It sits about 2–3 cm below and outside the hip bone.",
       "Control the intensity by how much weight you shift onto the ball.",
       "Follow it with the Standing Hip-Flexor Stretch.",
     ],
@@ -1043,7 +1043,7 @@ export const EXERCISES = [
       "Rest both calves on the roller at once and keep your hips on the floor.",
     safety: "Avoid the Achilles tendon itself and the back of the knee.",
     tips: [
-      "Rolling slowly works better than pressing hard. Aim for about an inch per second.",
+      "Rolling slowly works better than pressing hard. Aim for about 2–3 cm per second.",
     ],
   },
 
