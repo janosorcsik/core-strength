@@ -20,6 +20,22 @@ function idFromHash() {
 
 const DESKTOP_QUERY = "(min-width: 64rem)";
 
+// The exercise list is taller than the screen. Scroll the sidebar itself (not
+// the page) when the active link is out of view.
+/** @param {HTMLElement | null} sidebar */
+function revealActiveLink(sidebar) {
+  const link = sidebar?.querySelector("[aria-current]");
+  if (!sidebar || !link) return;
+  const box = sidebar.getBoundingClientRect();
+  const rect = link.getBoundingClientRect();
+  // In the drawer the header stays pinned and covers the links under it.
+  const header = sidebar.querySelector("header")?.getBoundingClientRect();
+  const top = Math.max(box.top, header?.bottom ?? box.top);
+  if (rect.top < top || rect.bottom > box.bottom) {
+    sidebar.scrollTop += rect.top - box.top - (box.height - rect.height) / 2;
+  }
+}
+
 function Sidebar({ activeId, onClose = undefined }) {
   return (
     <>
@@ -92,6 +108,7 @@ export default function App() {
   const [activeId, setActiveId] = useState(idFromHash);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
+  const sidebarRef = useRef(/** @type {HTMLElement | null} */ (null));
   const drawerRef = useRef(null);
   const index = EXERCISES.findIndex((e) => e.id === activeId);
   const active = EXERCISES[index];
@@ -107,6 +124,7 @@ export default function App() {
   useEffect(() => {
     document.title = `${active.name} – Core Strength`;
     window.scrollTo(0, 0);
+    revealActiveLink(sidebarRef.current);
   }, [active]);
 
   // The drawer only exists below the lg breakpoint; close it if the window
@@ -128,6 +146,7 @@ export default function App() {
       drawer?.querySelector("[aria-current]") ??
       drawer?.querySelector("button");
     target?.focus({ preventScroll: true });
+    revealActiveLink(drawer);
 
     const root = document.documentElement;
     root.style.overflow = "hidden";
@@ -181,7 +200,10 @@ export default function App() {
         </span>
       </header>
 
-      <aside className="hidden border-r border-separator px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto">
+      <aside
+        ref={sidebarRef}
+        className="hidden border-r border-separator px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto"
+      >
         <Sidebar activeId={activeId} />
       </aside>
 
