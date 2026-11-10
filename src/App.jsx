@@ -116,7 +116,12 @@ export default function App() {
   const next = EXERCISES[index + 1];
 
   useEffect(() => {
-    const onHashChange = () => setActiveId(idFromHash());
+    const onHashChange = () => {
+      setActiveId(idFromHash());
+      // Move focus to the new content. Otherwise it stays on the link that
+      // was followed, which can end up off-screen after the page scrolls up.
+      document.getElementById("main")?.focus({ preventScroll: true });
+    };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
