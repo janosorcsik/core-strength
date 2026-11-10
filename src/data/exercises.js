@@ -37,33 +37,14 @@
  * @property {string[]} tips
  */
 
-/** @type {Record<Category, { label: string, blurb: string }>} */
+/** @type {Record<Category, { label: string }>} */
 export const CATEGORY_META = {
-  core: {
-    label: "Core",
-    blurb: "Bodyweight basics for a stable midsection.",
-  },
-  dumbbell: {
-    label: "Dumbbell",
-    blurb: "Add load with your 2×10 kg dumbbells.",
-  },
-  posture: {
-    label: "Posture",
-    blurb: "Counter the effects of sitting all day.",
-  },
-  lowerback: {
-    label: "Lower Back",
-    blurb: "Gentle moves to ease and protect the lower back.",
-  },
-  mobility: {
-    label: "Mobility",
-    blurb:
-      "Hip, hamstring, calf and ankle work to support your runs and walks.",
-  },
-  recovery: {
-    label: "Recovery",
-    blurb: "Release tight muscles with the massage set.",
-  },
+  core: { label: "Core" },
+  dumbbell: { label: "Dumbbell" },
+  posture: { label: "Posture" },
+  lowerback: { label: "Lower Back" },
+  mobility: { label: "Mobility" },
+  recovery: { label: "Recovery" },
 };
 
 /** @type {Record<Equipment, string>} */
@@ -76,7 +57,7 @@ export const EQUIPMENT_LABEL = {
 };
 
 // Short definitions for the anatomy jargon used in `target` tags.
-// Shown as a tooltip; plain-English terms (Shoulders, Core, …) are omitted.
+// Shown next to each target; plain-English terms (Shoulders, Core, …) are omitted.
 export const MUSCLE_GLOSSARY = {
   "Transverse abdominis":
     "The deepest ab layer. It wraps the midsection like a corset and stabilizes the spine.",

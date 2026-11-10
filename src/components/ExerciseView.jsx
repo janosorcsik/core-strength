@@ -4,7 +4,6 @@ import {
   EQUIPMENT_LABEL,
   MUSCLE_GLOSSARY,
 } from "../data/exercises.js";
-import { sup } from "../lib/sup.jsx";
 
 // Click-to-play facade: only the lightweight thumbnail loads when switching
 // exercises — the YouTube iframe is created on demand, so navigation stays instant.
@@ -104,15 +103,15 @@ export default function ExerciseView({ exercise }) {
         </p>
 
         <p className="mt-5 max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
-          {sup(exercise.summary)}
+          {exercise.summary}
         </p>
 
         <dl className="-mx-(--page-px) mt-5 divide-y divide-separator border-y border-separator px-(--page-px) text-base lg:mx-0 lg:px-0">
-          <Fact label="Guidance">{sup(exercise.guidance)}</Fact>
+          <Fact label="Guidance">{exercise.guidance}</Fact>
           {exercise.frequency && (
-            <Fact label="Frequency">{sup(exercise.frequency)}</Fact>
+            <Fact label="Frequency">{exercise.frequency}</Fact>
           )}
-          <Fact label="Breathing">{sup(exercise.breathing)}</Fact>
+          <Fact label="Breathing">{exercise.breathing}</Fact>
           <Fact label="Targets">
             <ul className="flex flex-col gap-2">
               {exercise.target.map((t) => (
@@ -156,7 +155,7 @@ export default function ExerciseView({ exercise }) {
         <section>
           <Heading>Safety</Heading>
           <p className="max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
-            {sup(exercise.safety)}
+            {exercise.safety}
           </p>
         </section>
       )}
@@ -173,7 +172,7 @@ export default function ExerciseView({ exercise }) {
                 {i + 1}.
               </span>
               <p className="max-w-prose leading-7 text-pretty text-foreground-secondary">
-                {sup(step)}
+                {step}
               </p>
             </li>
           ))}
@@ -189,7 +188,7 @@ export default function ExerciseView({ exercise }) {
                 <span className="size-1.5 rounded-full bg-foreground-subtle" />
               </span>
               <p className="max-w-prose text-pretty text-foreground-secondary">
-                {sup(tip)}
+                {tip}
               </p>
             </li>
           ))}
@@ -200,7 +199,7 @@ export default function ExerciseView({ exercise }) {
         <section>
           <Heading>Where you should feel it</Heading>
           <p className="max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
-            {sup(exercise.feelsLike)}
+            {exercise.feelsLike}
           </p>
         </section>
       )}
@@ -210,10 +209,10 @@ export default function ExerciseView({ exercise }) {
           <Heading>Easier or harder</Heading>
           <dl className="-mx-(--page-px) divide-y divide-separator border-y border-separator px-(--page-px) text-base lg:mx-0 lg:px-0">
             {exercise.regression && (
-              <Fact label="Easier">{sup(exercise.regression)}</Fact>
+              <Fact label="Easier">{exercise.regression}</Fact>
             )}
             {exercise.progression && (
-              <Fact label="Harder">{sup(exercise.progression)}</Fact>
+              <Fact label="Harder">{exercise.progression}</Fact>
             )}
           </dl>
         </section>

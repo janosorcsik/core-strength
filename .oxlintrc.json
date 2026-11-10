@@ -10,11 +10,7 @@
     "shadcn/no-arbitrary-values": [
       "error",
       {
-        "allow": [
-          "transition-[color,background-color,scale]",
-          "[--page-px:--spacing(4)]",
-          "lg:[--page-px:--spacing(10)]"
-        ]
+        "allow": ["[--page-px:--spacing(4)]", "lg:[--page-px:--spacing(10)]"]
       }
     ],
     "shadcn/no-inline-styles": "error",

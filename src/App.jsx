@@ -190,7 +190,7 @@ export default function App() {
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
-          className="flex size-11 items-center justify-center rounded-lg text-foreground-secondary transition-[color,background-color,scale] duration-150 ease-out hover:bg-fill hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
+          className="flex size-11 items-center justify-center rounded-lg text-foreground-secondary transition-colors duration-150 ease-out hover:bg-fill hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
         >
           <svg
             viewBox="0 0 16 16"

@@ -80,13 +80,3 @@ li {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Superscripts rendered as real digits – sized and raised manually so they
-   don't stretch the line box. */
-sup {
-  font-size: 0.65em;
-  line-height: 0;
-  vertical-align: baseline;
-  position: relative;
-  top: -0.45em;
-}
