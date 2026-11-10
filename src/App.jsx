@@ -72,7 +72,7 @@ function Sidebar({ activeId, onClose = undefined }) {
         )}
       </header>
 
-      <nav className="mt-5">
+      <nav aria-label="Exercises" className="mt-5">
         {CATEGORY_ORDER.map((cat, ci) => (
           <section key={cat} className={ci > 0 ? "mt-10" : ""}>
             <h2 className="px-3 pb-2 text-sm text-foreground-subtle">
@@ -244,7 +244,7 @@ export default function App() {
       >
         <ExerciseView key={active.id} exercise={active} />
         <nav
-          aria-label="Exercises"
+          aria-label="Previous and next exercise"
           className="mt-12 flex items-stretch justify-between gap-4"
         >
           {prev ? (
