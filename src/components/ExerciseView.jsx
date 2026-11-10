@@ -7,10 +7,11 @@ import {
 
 // Click-to-play facade: only the lightweight thumbnail loads when switching
 // exercises — the YouTube iframe is created on demand, so navigation stays instant.
+/** @param {{ videoId: string, title: string }} props */
 function Video({ videoId, title }) {
   const [playing, setPlaying] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const iframeRef = useRef(null);
+  const iframeRef = useRef(/** @type {HTMLIFrameElement | null} */ (null));
 
   // The play button unmounts when clicked; hand focus to the player so
   // keyboard users aren't dropped back at the top of the page.
@@ -65,6 +66,7 @@ function Video({ videoId, title }) {
   );
 }
 
+/** @param {{ label: string, children: import("react").ReactNode }} props */
 function Fact({ label, children }) {
   return (
     <div className="flex items-baseline">
@@ -78,6 +80,7 @@ function Fact({ label, children }) {
   );
 }
 
+/** @param {{ children: import("react").ReactNode }} props */
 function Heading({ children }) {
   return (
     <h2 className="mb-3 text-base font-semibold text-balance text-foreground">
@@ -86,6 +89,7 @@ function Heading({ children }) {
   );
 }
 
+/** @param {{ exercise: import("../data/exercises.js").Exercise }} props */
 export default function ExerciseView({ exercise }) {
   const meta = [
     CATEGORY_META[exercise.category].label,

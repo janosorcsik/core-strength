@@ -58,6 +58,7 @@ export const EQUIPMENT_LABEL = {
 
 // Short definitions for the anatomy jargon used in `target` tags.
 // Shown next to each target; plain-English terms (Shoulders, Core, …) are omitted.
+/** @type {Record<string, string>} */
 export const MUSCLE_GLOSSARY = {
   "Transverse abdominis":
     "The deepest ab layer. It wraps the midsection like a corset and stabilizes the spine.",

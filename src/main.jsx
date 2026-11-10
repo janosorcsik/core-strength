@@ -3,7 +3,9 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(
+const root = /** @type {HTMLElement} */ (document.getElementById("root"));
+
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>,

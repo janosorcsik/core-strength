@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { EXERCISES, CATEGORY_META } from "./data/exercises.js";
 import ExerciseView from "./components/ExerciseView.jsx";
 
+/** @type {import("./data/exercises.js").Category[]} */
 const CATEGORY_ORDER = [
   "core",
   "dumbbell",
@@ -36,7 +37,8 @@ function revealActiveLink(sidebar) {
   }
 }
 
-function Sidebar({ activeId, onClose = undefined }) {
+/** @param {{ activeId: string, onClose?: () => void }} props */
+function Sidebar({ activeId, onClose }) {
   return (
     <>
       <header
@@ -107,9 +109,9 @@ function Sidebar({ activeId, onClose = undefined }) {
 export default function App() {
   const [activeId, setActiveId] = useState(idFromHash);
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuButtonRef = useRef(null);
+  const menuButtonRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   const sidebarRef = useRef(/** @type {HTMLElement | null} */ (null));
-  const drawerRef = useRef(null);
+  const drawerRef = useRef(/** @type {HTMLElement | null} */ (null));
   const index = EXERCISES.findIndex((e) => e.id === activeId);
   const active = EXERCISES[index];
   const prev = EXERCISES[index - 1];
@@ -147,6 +149,7 @@ export default function App() {
     if (!menuOpen) return;
     const drawer = drawerRef.current;
     const menuButton = menuButtonRef.current;
+    /** @type {HTMLElement | null | undefined} */
     const target =
       drawer?.querySelector("[aria-current]") ??
       drawer?.querySelector("button");
@@ -156,6 +159,7 @@ export default function App() {
     const root = document.documentElement;
     root.style.overflow = "hidden";
 
+    /** @param {KeyboardEvent} e */
     const onKey = (e) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
