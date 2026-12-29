@@ -1,7 +1,8 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
+import { test } from "node:test";
+
 import {
-  CATEGORY_META,
+  CATEGORIES,
   EXERCISES,
   MUSCLE_GLOSSARY,
   type Exercise,
@@ -49,7 +50,7 @@ test("every exercise has all required fields", () => {
 });
 
 test("every category has at least one exercise", () => {
-  for (const cat of Object.keys(CATEGORY_META)) {
+  for (const cat of CATEGORIES) {
     assert.ok(
       EXERCISES.some((e) => e.category === cat),
       `no exercises in ${cat}`,

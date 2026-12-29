@@ -3,15 +3,32 @@
 // user's equipment: bodyweight, 2×10 kg dumbbells, and the Discovery 100 3-in-1
 // massage set (foam roller, massage ball, roller stick). No other tools required.
 
-export type Category =
-  "core" | "dumbbell" | "posture" | "lowerback" | "mobility" | "recovery";
+// Sidebar order.
+export const CATEGORIES = [
+  "core",
+  "dumbbell",
+  "posture",
+  "lowerback",
+  "mobility",
+  "recovery",
+] as const;
+
+export type Category = (typeof CATEGORIES)[number];
 
 export type Equipment =
-  "bodyweight" | "dumbbells" | "roller" | "ball" | "stick";
+  | "bodyweight"
+  | "dumbbells"
+  | "roller"
+  | "ball"
+  | "stick";
 
 // Target tags that are plain English and intentionally have no glossary entry.
 export type PlainTarget =
-  "Core" | "Grip" | "Shoulders" | "Side of torso" | "Upper back";
+  | "Core"
+  | "Grip"
+  | "Shoulders"
+  | "Side of torso"
+  | "Upper back";
 
 export type Target = keyof typeof GLOSSARY | PlainTarget;
 
@@ -41,13 +58,13 @@ export interface Exercise {
   tips: string[];
 }
 
-export const CATEGORY_META = {
-  core: { label: "Core" },
-  dumbbell: { label: "Dumbbell" },
-  posture: { label: "Posture" },
-  lowerback: { label: "Lower Back" },
-  mobility: { label: "Mobility" },
-  recovery: { label: "Recovery" },
+export const CATEGORY_LABEL: Record<Category, string> = {
+  core: "Core",
+  dumbbell: "Dumbbell",
+  posture: "Posture",
+  lowerback: "Lower Back",
+  mobility: "Mobility",
+  recovery: "Recovery",
 };
 
 export const EQUIPMENT_LABEL: Record<Equipment, string> = {

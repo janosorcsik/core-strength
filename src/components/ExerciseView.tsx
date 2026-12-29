@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+
 import {
-  CATEGORY_META,
+  CATEGORY_LABEL,
   EQUIPMENT_LABEL,
   MUSCLE_GLOSSARY,
   type Exercise,
@@ -22,11 +23,15 @@ function Video({ videoId, title }: { videoId: string; title: string }) {
   return (
     <div className="aspect-video rounded-xl bg-fill">
       {playing ? (
+        // The player is cross-origin, so allow-same-origin can't reach this
+        // page; the sandbox still blocks top-level navigation and downloads.
         <iframe
           ref={iframeRef}
           className="size-full rounded-xl"
           src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
           title={title}
+          // oxlint-disable-next-line react/iframe-missing-sandbox
+          sandbox="allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
         />
@@ -86,7 +91,7 @@ function ListItem({
 
 export default function ExerciseView({ exercise }: { exercise: Exercise }) {
   const meta = [
-    CATEGORY_META[exercise.category].label,
+    CATEGORY_LABEL[exercise.category],
     ...exercise.equipment.map((e) => EQUIPMENT_LABEL[e]),
   ].join(" · ");
 

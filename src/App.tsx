@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  CATEGORY_META,
-  EXERCISES,
-  type Category,
-  type Exercise,
-} from "./data/exercises.ts";
+
 import ExerciseView from "./components/ExerciseView.tsx";
 import Icon from "./components/Icon.tsx";
-
-// Object.keys() widens to string[]; the keys of CATEGORY_META are exactly Category.
-const CATEGORIES = Object.keys(CATEGORY_META) as Category[];
+import {
+  CATEGORIES,
+  CATEGORY_LABEL,
+  EXERCISES,
+  type Exercise,
+} from "./data/exercises.ts";
 
 // The active exercise lives in the URL hash (#dead-bug) so it survives
 // reloads, can be bookmarked, and works with the Back button.
@@ -60,7 +58,7 @@ function Sidebar({
         {CATEGORIES.map((cat) => (
           <section key={cat}>
             <h2 className="px-3 pb-1 text-xs text-foreground-subtle">
-              {CATEGORY_META[cat].label}
+              {CATEGORY_LABEL[cat]}
             </h2>
             <ul>
               {EXERCISES.flatMap((e) => {
@@ -198,6 +196,9 @@ export default function App() {
         <Sidebar activeId={active.id} />
       </aside>
 
+      {/* A click on the dialog itself is a click on the backdrop. Keyboard
+          users close it with Escape, which <dialog> handles natively. */}
+      {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
       <dialog
         id="menu"
         ref={drawerRef}
