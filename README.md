@@ -16,15 +16,15 @@ npm install
 npm run dev        # http://localhost:5174
 ```
 
-| Script              | What it does                           |
-| ------------------- | -------------------------------------- |
-| `npm run dev`       | Start the Vite dev server              |
-| `npm run build`     | Build for production into `dist/`      |
-| `npm run preview`   | Serve the production build (port 4174) |
-| `npm test`          | Validate the exercise catalog          |
-| `npm run lint`      | Lint with oxlint                       |
-| `npm run typecheck` | Type-check with TypeScript             |
-| `npm run format`    | Format with Prettier                   |
+| Script              | What it does                                           |
+| ------------------- | ------------------------------------------------------ |
+| `npm run dev`       | Start the Vite dev server                              |
+| `npm run build`     | Build for production into `dist/`                      |
+| `npm run preview`   | Serve the production build (port 4174)                 |
+| `npm test`          | Validate the exercise catalog                          |
+| `npm run lint`      | Lint with oxlint                                       |
+| `npm run typecheck` | Type-check with TypeScript                             |
+| `npm run format`    | Format with oxfmt (sorts Tailwind classes and imports) |
 
 ## Editing exercises
 
