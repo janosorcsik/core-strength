@@ -1,7 +1,5 @@
-// Exercise catalog for Core Strength, a beginner core-training library.
-// All content is real instructional guidance. Every exercise is limited to the
-// user's equipment: bodyweight, 2×10 kg dumbbells, and the Discovery 100 3-in-1
-// massage set (foam roller, massage ball, roller stick). No other tools required.
+// Every exercise uses only bodyweight, 2×10 kg dumbbells, and the Discovery 100
+// 3-in-1 massage set (foam roller, massage ball, roller stick).
 
 // Sidebar order.
 export const CATEGORIES = [
@@ -53,7 +51,6 @@ export interface Exercise {
   progression: string;
   /** How to make it easier if it's too hard. */
   regression: string;
-  /** Contraindication or warning. */
   safety: string;
   tips: string[];
 }
@@ -75,8 +72,7 @@ export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   stick: "Roller stick",
 };
 
-// Short definitions for the anatomy jargon used in `target` tags.
-// Shown next to each target; plain-English terms (Shoulders, Core, …) are omitted.
+// Definitions for the anatomy jargon in `target` tags.
 const GLOSSARY = {
   "Transverse abdominis":
     "The deepest ab layer. It wraps the midsection like a corset and stabilizes the spine.",
@@ -127,7 +123,6 @@ const GLOSSARY = {
 export const MUSCLE_GLOSSARY: Partial<Record<Target, string>> = GLOSSARY;
 
 export const EXERCISES: [Exercise, ...Exercise[]] = [
-  // ── Core (bodyweight) ────────────────────────────────────────────────
   {
     id: "plank",
     name: "Forearm Plank",
@@ -274,7 +269,6 @@ export const EXERCISES: [Exercise, ...Exercise[]] = [
     ],
   },
 
-  // ── Dumbbell (2×10 kg) ───────────────────────────────────────────────
   {
     id: "goblet-squat",
     name: "Goblet Squat",
@@ -420,7 +414,6 @@ export const EXERCISES: [Exercise, ...Exercise[]] = [
     ],
   },
 
-  // ── Posture (anti-sitting) ───────────────────────────────────────────
   {
     id: "wall-angels",
     name: "Wall Angels",
@@ -601,7 +594,6 @@ export const EXERCISES: [Exercise, ...Exercise[]] = [
     ],
   },
 
-  // ── Lower Back (pain relief & protection) ───────────────────────────
   {
     id: "mcgill-curl-up",
     name: "McGill Curl-Up",
@@ -748,7 +740,6 @@ export const EXERCISES: [Exercise, ...Exercise[]] = [
     ],
   },
 
-  // ── Mobility (running & walking support) ────────────────────────────
   {
     id: "calf-stretch",
     name: "Standing Calf Stretch",
@@ -901,7 +892,6 @@ export const EXERCISES: [Exercise, ...Exercise[]] = [
     ],
   },
 
-  // ── Recovery / Massage (Discovery 100) ───────────────────────────────
   {
     id: "foam-roll-back",
     name: "Foam-Roll Upper Back",
