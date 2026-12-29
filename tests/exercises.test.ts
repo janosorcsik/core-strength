@@ -2,19 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   CATEGORY_META,
-  EQUIPMENT_LABEL,
   EXERCISES,
   MUSCLE_GLOSSARY,
-} from "../src/data/exercises.js";
-
-// Target tags that are plain English and intentionally have no glossary entry.
-const PLAIN_TARGETS = new Set([
-  "Core",
-  "Grip",
-  "Shoulders",
-  "Side of torso",
-  "Upper back",
-]);
+  type Exercise,
+} from "../src/data/exercises.ts";
 
 const REQUIRED_TEXT = [
   "id",
@@ -28,9 +19,9 @@ const REQUIRED_TEXT = [
   "progression",
   "regression",
   "safety",
-];
+] satisfies (keyof Exercise)[];
 
-const findDuplicates = (values) =>
+const findDuplicates = <T>(values: T[]) =>
   values.filter((v, i) => values.indexOf(v) !== i);
 
 test("ids and videos are unique", () => {
@@ -46,17 +37,13 @@ test("every exercise has all required fields", () => {
         `${e.id}: missing ${key}`,
       );
     }
-    for (const key of ["steps", "tips", "target", "equipment"]) {
-      assert.ok(e[key]?.length > 0, `${e.id}: empty ${key}`);
-    }
-  }
-});
-
-test("categories and equipment are known", () => {
-  for (const e of EXERCISES) {
-    assert.ok(CATEGORY_META[e.category], `${e.id}: unknown category`);
-    for (const q of e.equipment) {
-      assert.ok(EQUIPMENT_LABEL[q], `${e.id}: unknown equipment ${q}`);
+    for (const key of [
+      "steps",
+      "tips",
+      "target",
+      "equipment",
+    ] satisfies (keyof Exercise)[]) {
+      assert.ok(e[key].length > 0, `${e.id}: empty ${key}`);
     }
   }
 });
@@ -70,16 +57,12 @@ test("every category has at least one exercise", () => {
   }
 });
 
-test("every target tag is defined or plain English", () => {
-  const used = new Set(EXERCISES.flatMap((e) => e.target));
-  const undefinedTags = [...used].filter(
-    (t) => !MUSCLE_GLOSSARY[t] && !PLAIN_TARGETS.has(t),
-  );
-  assert.deepEqual(undefinedTags, []);
-  const unusedGlossary = Object.keys(MUSCLE_GLOSSARY).filter(
-    (t) => !used.has(t),
-  );
-  assert.deepEqual(unusedGlossary, []);
+// Unknown categories, equipment and target tags are type errors; only unused
+// glossary entries need a runtime check.
+test("every glossary entry is used", () => {
+  const used = new Set<string>(EXERCISES.flatMap((e) => e.target));
+  const unused = Object.keys(MUSCLE_GLOSSARY).filter((t) => !used.has(t));
+  assert.deepEqual(unused, []);
 });
 
 test("steps and tips are unique within an exercise", () => {

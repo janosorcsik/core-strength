@@ -65,7 +65,7 @@ Numbers that line up in columns get `tabular-nums`.
 
 ## Icons
 
-`src/components/Icon.jsx`: 24px outline grid drawn at 20px, 1.75 stroke,
+`src/components/Icon.tsx`: 24px outline grid drawn at 20px, 1.75 stroke,
 round caps. Add a path there instead of inlining a new SVG.
 
 ## Color

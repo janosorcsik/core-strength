@@ -2,42 +2,45 @@
 // All content is real instructional guidance. Every exercise is limited to the
 // user's equipment: bodyweight, 2×10 kg dumbbells, and the Discovery 100 3-in-1
 // massage set (foam roller, massage ball, roller stick). No other tools required.
-//
-// `video` is a real YouTube video ID for an embedded demonstration.
-//
-// Per-exercise fields:
-//   guidance    – sets/reps/duration for one session
-//   frequency   – how often per week to do it
-//   breathing   – breathing cue
-//   feelsLike   – where you SHOULD feel it, and what it should NOT feel like
-//   progression – how to make it harder once it's easy
-//   regression  – how to make it easier if it's too hard
-//   safety      – contraindication / warning note
 
-/** @typedef {"core" | "dumbbell" | "posture" | "lowerback" | "mobility" | "recovery"} Category */
-/** @typedef {"bodyweight" | "dumbbells" | "roller" | "ball" | "stick"} Equipment */
+export type Category =
+  "core" | "dumbbell" | "posture" | "lowerback" | "mobility" | "recovery";
 
-/**
- * @typedef {object} Exercise
- * @property {string} id
- * @property {string} name
- * @property {Category} category
- * @property {Equipment[]} equipment
- * @property {string[]} target
- * @property {string} video
- * @property {string} summary
- * @property {string[]} steps
- * @property {string} guidance
- * @property {string} frequency
- * @property {string} breathing
- * @property {string} feelsLike
- * @property {string} progression
- * @property {string} regression
- * @property {string} safety
- * @property {string[]} tips
- */
+export type Equipment =
+  "bodyweight" | "dumbbells" | "roller" | "ball" | "stick";
 
-/** @type {Record<Category, { label: string }>} */
+// Target tags that are plain English and intentionally have no glossary entry.
+export type PlainTarget =
+  "Core" | "Grip" | "Shoulders" | "Side of torso" | "Upper back";
+
+export type Target = keyof typeof GLOSSARY | PlainTarget;
+
+export interface Exercise {
+  id: string;
+  name: string;
+  category: Category;
+  equipment: Equipment[];
+  target: Target[];
+  /** YouTube video ID for the embedded demonstration. */
+  video: string;
+  summary: string;
+  steps: string[];
+  /** Sets, reps or duration for one session. */
+  guidance: string;
+  /** How often per week to do it. */
+  frequency: string;
+  breathing: string;
+  /** Where you should feel it, and what it should not feel like. */
+  feelsLike: string;
+  /** How to make it harder once it's easy. */
+  progression: string;
+  /** How to make it easier if it's too hard. */
+  regression: string;
+  /** Contraindication or warning. */
+  safety: string;
+  tips: string[];
+}
+
 export const CATEGORY_META = {
   core: { label: "Core" },
   dumbbell: { label: "Dumbbell" },
@@ -47,8 +50,7 @@ export const CATEGORY_META = {
   recovery: { label: "Recovery" },
 };
 
-/** @type {Record<Equipment, string>} */
-export const EQUIPMENT_LABEL = {
+export const EQUIPMENT_LABEL: Record<Equipment, string> = {
   bodyweight: "Bodyweight",
   dumbbells: "Dumbbells",
   roller: "Foam roller",
@@ -58,8 +60,7 @@ export const EQUIPMENT_LABEL = {
 
 // Short definitions for the anatomy jargon used in `target` tags.
 // Shown next to each target; plain-English terms (Shoulders, Core, …) are omitted.
-/** @type {Record<string, string>} */
-export const MUSCLE_GLOSSARY = {
+const GLOSSARY = {
   "Transverse abdominis":
     "The deepest ab layer. It wraps the midsection like a corset and stabilizes the spine.",
   "Rectus abdominis":
@@ -104,10 +105,11 @@ export const MUSCLE_GLOSSARY = {
   Quads: "The muscles at the front of the thigh.",
   Calves:
     "The muscles at the back of the lower leg. They push off in every running and walking stride.",
-};
+} satisfies Record<string, string>;
 
-/** @type {Exercise[]} */
-export const EXERCISES = [
+export const MUSCLE_GLOSSARY: Partial<Record<Target, string>> = GLOSSARY;
+
+export const EXERCISES: [Exercise, ...Exercise[]] = [
   // ── Core (bodyweight) ────────────────────────────────────────────────
   {
     id: "plank",

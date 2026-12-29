@@ -10,8 +10,9 @@ const PATHS = {
   play: "M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z",
 };
 
-/** @param {{ name: keyof typeof PATHS }} props */
-export default function Icon({ name }) {
+export type IconName = keyof typeof PATHS;
+
+export default function Icon({ name }: { name: IconName }) {
   return (
     <svg
       viewBox="0 0 24 24"

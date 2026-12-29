@@ -1,23 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { EXERCISES, CATEGORY_META } from "./data/exercises.js";
-import ExerciseView from "./components/ExerciseView.jsx";
-import Icon from "./components/Icon.jsx";
+import {
+  CATEGORY_META,
+  EXERCISES,
+  type Category,
+  type Exercise,
+} from "./data/exercises.ts";
+import ExerciseView from "./components/ExerciseView.tsx";
+import Icon from "./components/Icon.tsx";
 
-const CATEGORIES = /** @type {import("./data/exercises.js").Category[]} */ (
-  Object.keys(CATEGORY_META)
-);
+// Object.keys() widens to string[]; the keys of CATEGORY_META are exactly Category.
+const CATEGORIES = Object.keys(CATEGORY_META) as Category[];
 
 // The active exercise lives in the URL hash (#dead-bug) so it survives
 // reloads, can be bookmarked, and works with the Back button.
-function idFromHash() {
+function exerciseFromHash() {
   const id = window.location.hash.slice(1);
-  return EXERCISES.some((e) => e.id === id) ? id : EXERCISES[0].id;
+  return EXERCISES.find((e) => e.id === id) ?? EXERCISES[0];
 }
 
 // The exercise list is taller than the screen. Scroll the sidebar itself (not
 // the page) when the active link is out of view.
-/** @param {HTMLElement | null} sidebar */
-function revealActiveLink(sidebar) {
+function revealActiveLink(sidebar: HTMLElement | null) {
   const link = sidebar?.querySelector("[aria-current]");
   if (!sidebar || !link) return;
   const box = sidebar.getBoundingClientRect();
@@ -30,8 +33,13 @@ function revealActiveLink(sidebar) {
   }
 }
 
-/** @param {{ activeId: string, onClose?: () => void }} props */
-function Sidebar({ activeId, onClose }) {
+function Sidebar({
+  activeId,
+  onClose,
+}: {
+  activeId: string;
+  onClose?: () => void;
+}) {
   return (
     <>
       <header className="sticky top-0 z-10 flex h-15 items-center justify-between bg-background px-3 lg:static">
@@ -80,8 +88,13 @@ function Sidebar({ activeId, onClose }) {
   );
 }
 
-/** @param {{ exercise: import("./data/exercises.js").Exercise, dir: "prev" | "next" }} props */
-function Pager({ exercise, dir }) {
+function Pager({
+  exercise,
+  dir,
+}: {
+  exercise: Exercise;
+  dir: "prev" | "next";
+}) {
   const next = dir === "next";
   return (
     <a
@@ -102,18 +115,17 @@ function Pager({ exercise, dir }) {
 }
 
 export default function App() {
-  const [activeId, setActiveId] = useState(idFromHash);
+  const [active, setActive] = useState(exerciseFromHash);
   const [menuOpen, setMenuOpen] = useState(false);
-  const sidebarRef = useRef(/** @type {HTMLElement | null} */ (null));
-  const drawerRef = useRef(/** @type {HTMLDialogElement | null} */ (null));
-  const index = EXERCISES.findIndex((e) => e.id === activeId);
-  const active = EXERCISES[index];
+  const sidebarRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const index = EXERCISES.indexOf(active);
   const prev = EXERCISES[index - 1];
   const next = EXERCISES[index + 1];
 
   useEffect(() => {
     const onHashChange = () => {
-      setActiveId(idFromHash());
+      setActive(exerciseFromHash());
       // Move focus to the new content. Otherwise it stays on the link that
       // was followed, which can end up off-screen after the page scrolls up.
       document.getElementById("main")?.focus({ preventScroll: true });
@@ -144,9 +156,9 @@ export default function App() {
     if (!drawer) return;
     if (menuOpen && !drawer.open) {
       drawer.showModal();
-      /** @type {HTMLElement | null} */ (
-        drawer.querySelector("[aria-current]")
-      )?.focus({ preventScroll: true });
+      drawer
+        .querySelector<HTMLElement>("[aria-current]")
+        ?.focus({ preventScroll: true });
       revealActiveLink(drawer);
     } else if (!menuOpen && drawer.open) {
       drawer.close();
@@ -183,7 +195,7 @@ export default function App() {
         ref={sidebarRef}
         className="hidden border-r border-separator px-3 pt-9 pb-12 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto"
       >
-        <Sidebar activeId={activeId} />
+        <Sidebar activeId={active.id} />
       </aside>
 
       <dialog
@@ -195,7 +207,7 @@ export default function App() {
         className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-none scroll-pt-20 overflow-y-auto border-r border-separator bg-background text-foreground lg:hidden"
       >
         <div className="min-h-full px-3 pb-12">
-          <Sidebar activeId={activeId} onClose={() => setMenuOpen(false)} />
+          <Sidebar activeId={active.id} onClose={() => setMenuOpen(false)} />
         </div>
       </dialog>
 
