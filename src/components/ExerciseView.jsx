@@ -4,13 +4,13 @@ import {
   EQUIPMENT_LABEL,
   MUSCLE_GLOSSARY,
 } from "../data/exercises.js";
+import Icon from "./Icon.jsx";
 
 // Click-to-play facade: only the lightweight thumbnail loads when switching
 // exercises — the YouTube iframe is created on demand, so navigation stays instant.
 /** @param {{ videoId: string, title: string }} props */
 function Video({ videoId, title }) {
   const [playing, setPlaying] = useState(false);
-  const [loaded, setLoaded] = useState(false);
   const iframeRef = useRef(/** @type {HTMLIFrameElement | null} */ (null));
 
   // The play button unmounts when clicked; hand focus to the player so
@@ -20,11 +20,11 @@ function Video({ videoId, title }) {
   }, [playing]);
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-fill">
+    <div className="aspect-video rounded-xl bg-fill">
       {playing ? (
         <iframe
           ref={iframeRef}
-          className="h-full w-full"
+          className="size-full rounded-xl"
           src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -35,33 +35,18 @@ function Video({ videoId, title }) {
           type="button"
           onClick={() => setPlaying(true)}
           aria-label={`Play video: ${title}`}
-          className="group relative block h-full w-full cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sys-blue"
+          className="group relative grid size-full cursor-pointer place-items-center rounded-xl focus-ring"
         >
           <img
             src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
             alt=""
-            onLoad={() => setLoaded(true)}
-            className={`h-full w-full object-cover transition-opacity duration-300 ${
-              loaded ? "opacity-100" : "opacity-0"
-            }`}
+            className="absolute inset-0 size-full rounded-xl object-cover"
           />
-          <span className="absolute inset-0 bg-black/20 transition-colors duration-150 group-hover:bg-black/10" />
-          <span className="absolute top-1/2 left-1/2 flex size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 inset-ring inset-ring-white/20">
-            <svg
-              viewBox="0 0 16 16"
-              className="ml-0.5 size-5 fill-white"
-              aria-hidden="true"
-            >
-              <path d="M4 2.5v11l9-5.5-9-5.5z" />
-            </svg>
+          <span className="relative grid size-14 place-items-center rounded-full bg-black/60 pl-0.5 text-white transition-colors duration-150 group-hover:bg-black/80">
+            <Icon name="play" />
           </span>
         </button>
       )}
-      {/* Hairline over the media so the frame stays visible on any thumbnail. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-xl inset-ring inset-ring-separator"
-      />
     </div>
   );
 }
@@ -69,23 +54,30 @@ function Video({ videoId, title }) {
 /** @param {{ label: string, children: import("react").ReactNode }} props */
 function Fact({ label, children }) {
   return (
-    <div className="flex items-baseline">
-      <dt className="w-24 shrink-0 py-3 leading-6 text-foreground-subtle sm:w-28">
-        {label}
-      </dt>
-      <dd className="max-w-prose flex-1 py-3 leading-6 text-foreground-secondary">
-        {children}
-      </dd>
+    <div className="flex flex-col py-3 sm:flex-row">
+      <dt className="shrink-0 text-foreground-subtle sm:w-28">{label}</dt>
+      <dd className="flex-1 text-foreground-secondary">{children}</dd>
     </div>
   );
 }
 
 /** @param {{ children: import("react").ReactNode }} props */
 function Heading({ children }) {
+  return <h2 className="mb-3 font-semibold text-foreground">{children}</h2>;
+}
+
+/** @param {{ marker: import("react").ReactNode, children: string }} props */
+function ListItem({ marker, children }) {
   return (
-    <h2 className="mb-3 text-base font-semibold text-balance text-foreground">
-      {children}
-    </h2>
+    <li className="flex">
+      <span
+        aria-hidden
+        className="flex h-6 w-8 shrink-0 items-center text-foreground-subtle tabular-nums"
+      >
+        {marker}
+      </span>
+      <p className="text-foreground-secondary">{children}</p>
+    </li>
   );
 }
 
@@ -97,88 +89,56 @@ export default function ExerciseView({ exercise }) {
   ].join(" · ");
 
   return (
-    <div className="flex flex-col gap-12">
-      <section>
-        <h1 className="text-2xl font-bold text-balance wrap-break-word text-foreground">
+    <article className="flex max-w-prose flex-col gap-12">
+      <header>
+        <h1 className="text-title font-semibold wrap-break-word text-foreground">
           {exercise.name}
         </h1>
-        <p className="mt-2 text-base text-pretty text-foreground-secondary">
-          {meta}
-        </p>
+        <p className="mt-1 text-sm text-foreground-subtle">{meta}</p>
+        <p className="mt-6 text-foreground-secondary">{exercise.summary}</p>
 
-        <p className="mt-5 max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
-          {exercise.summary}
-        </p>
-
-        <dl className="-mx-(--page-px) mt-5 divide-y divide-separator border-y border-separator px-(--page-px) text-base lg:mx-0 lg:px-0">
-          <Fact label="Guidance">{exercise.guidance}</Fact>
-          {exercise.frequency && (
-            <Fact label="Frequency">{exercise.frequency}</Fact>
-          )}
-          <Fact label="Breathing">{exercise.breathing}</Fact>
-          <Fact label="Targets">
-            <ul className="flex flex-col gap-2">
-              {exercise.target.map((t) => (
-                <li key={t}>
-                  <span className="font-medium text-foreground">{t}</span>
-                  {MUSCLE_GLOSSARY[t] && (
-                    <span className="text-foreground-secondary">
-                      {" – "}
-                      {MUSCLE_GLOSSARY[t]}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Fact>
-        </dl>
-      </section>
-
-      {exercise.video && (
-        <section>
-          <Heading>Demonstration</Heading>
-          <Video
-            key={exercise.video}
-            videoId={exercise.video}
-            title={`${exercise.name} demonstration`}
-          />
-          <div className="mt-3 flex justify-end">
-            <a
-              href={`https://www.youtube.com/watch?v=${exercise.video}`}
-              target="_blank"
-              rel="noreferrer"
-              className="relative rounded-sm text-sm text-sys-blue underline decoration-sys-blue/40 underline-offset-2 before:absolute before:-inset-x-2 before:-inset-y-3 hover:decoration-sys-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue active:decoration-sys-blue"
-            >
-              Watch on YouTube ↗
-            </a>
-          </div>
-        </section>
-      )}
-
-      {exercise.safety && (
-        <section>
-          <Heading>Safety</Heading>
-          <p className="max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
+        <div role="note" className="mt-6 flex gap-3 rounded-lg bg-fill p-4">
+          <span className="text-sys-orange">
+            <Icon name="warning" />
+          </span>
+          <p className="text-foreground-secondary">
+            <strong className="font-semibold text-foreground">Safety. </strong>
             {exercise.safety}
           </p>
-        </section>
-      )}
+        </div>
+
+        <dl className="mt-6 divide-y divide-separator border-y border-separator">
+          <Fact label="Guidance">{exercise.guidance}</Fact>
+          <Fact label="Frequency">{exercise.frequency}</Fact>
+          <Fact label="Breathing">{exercise.breathing}</Fact>
+        </dl>
+      </header>
+
+      <section>
+        <Heading>Demonstration</Heading>
+        <Video
+          key={exercise.video}
+          videoId={exercise.video}
+          title={`${exercise.name} demonstration`}
+        />
+        <a
+          href={`https://www.youtube.com/watch?v=${exercise.video}`}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 -ml-3 inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm text-sys-blue focus-ring hover:bg-fill"
+        >
+          Watch on YouTube
+          <Icon name="external" />
+        </a>
+      </section>
 
       <section>
         <Heading>How to do it</Heading>
-        <ol className="-mx-(--page-px) divide-y divide-separator border-y border-separator px-(--page-px) lg:mx-0 lg:px-0">
+        <ol className="flex flex-col gap-3">
           {exercise.steps.map((step, i) => (
-            <li key={step} className="flex py-3">
-              <span
-                aria-hidden
-                className="w-12 shrink-0 text-base leading-7 text-foreground-secondary tabular-nums"
-              >
-                {i + 1}.
-              </span>
-              <p className="max-w-prose leading-7 text-pretty text-foreground-secondary">
-                {step}
-              </p>
-            </li>
+            <ListItem key={step} marker={`${i + 1}.`}>
+              {step}
+            </ListItem>
           ))}
         </ol>
       </section>
@@ -187,40 +147,40 @@ export default function ExerciseView({ exercise }) {
         <Heading>Form tips</Heading>
         <ul className="flex flex-col gap-3">
           {exercise.tips.map((tip) => (
-            <li key={tip} className="flex gap-3 text-base leading-7">
-              <span className="flex h-lh shrink-0 items-center" aria-hidden>
-                <span className="size-1.5 rounded-full bg-foreground-subtle" />
-              </span>
-              <p className="max-w-prose text-pretty text-foreground-secondary">
-                {tip}
-              </p>
-            </li>
+            <ListItem
+              key={tip}
+              marker={<span className="size-1.5 rounded-full bg-current" />}
+            >
+              {tip}
+            </ListItem>
           ))}
         </ul>
       </section>
 
-      {exercise.feelsLike && (
-        <section>
-          <Heading>Where you should feel it</Heading>
-          <p className="max-w-prose text-base leading-7 text-pretty text-foreground-secondary">
-            {exercise.feelsLike}
-          </p>
-        </section>
-      )}
+      <section>
+        <Heading>Where you should feel it</Heading>
+        <p className="text-foreground-secondary">{exercise.feelsLike}</p>
+        <dl className="mt-6 flex flex-col gap-3">
+          {exercise.target.map((t) => (
+            <div key={t}>
+              <dt className="text-foreground">{t}</dt>
+              {MUSCLE_GLOSSARY[t] && (
+                <dd className="text-sm text-foreground-subtle">
+                  {MUSCLE_GLOSSARY[t]}
+                </dd>
+              )}
+            </div>
+          ))}
+        </dl>
+      </section>
 
-      {(exercise.regression || exercise.progression) && (
-        <section>
-          <Heading>Easier or harder</Heading>
-          <dl className="-mx-(--page-px) divide-y divide-separator border-y border-separator px-(--page-px) text-base lg:mx-0 lg:px-0">
-            {exercise.regression && (
-              <Fact label="Easier">{exercise.regression}</Fact>
-            )}
-            {exercise.progression && (
-              <Fact label="Harder">{exercise.progression}</Fact>
-            )}
-          </dl>
-        </section>
-      )}
-    </div>
+      <section>
+        <Heading>Easier or harder</Heading>
+        <dl className="divide-y divide-separator border-y border-separator">
+          <Fact label="Easier">{exercise.regression}</Fact>
+          <Fact label="Harder">{exercise.progression}</Fact>
+        </dl>
+      </section>
+    </article>
   );
 }

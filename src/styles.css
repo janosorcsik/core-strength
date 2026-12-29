@@ -1,10 +1,20 @@
 @import "tailwindcss";
 
+/*
+ * The design system. Defaults are reset so only these tokens exist —
+ * see DESIGN.md for when to use which.
+ */
 @theme {
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue",
-    system-ui, sans-serif;
+  --font-*: initial;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-semibold: 600;
+
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
   --color-foreground: var(--label);
   --color-foreground-secondary: var(--label-secondary);
   --color-foreground-subtle: var(--label-tertiary);
@@ -13,17 +23,36 @@
   --color-fill-strong: var(--fill-strong);
   --color-separator: var(--separator);
   --color-sys-blue: var(--sys-blue);
+  --color-sys-orange: var(--sys-orange);
+
+  --spacing-gutter: 1rem;
+
+  --radius-*: initial;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  --radius-lg: 0.625rem;
-
+  --text-*: initial;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
   --text-sm: 0.9375rem;
-  --text-sm--line-height: calc(1.25 / 0.9375);
+  --text-sm--line-height: 1.25rem;
   --text-base: 1.0625rem;
-  --text-base--line-height: calc(1.5 / 1.0625);
-  --text-2xl: 2.125rem;
-  --text-2xl--line-height: calc(2.5 / 2.125);
+  --text-base--line-height: 1.5rem;
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.125rem;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--sys-blue);
+    outline-offset: 2px;
+  }
 }
 
 :root {
@@ -38,10 +67,18 @@
   --fill-strong: light-dark(rgb(120 120 128 / 0.2), rgb(120 120 128 / 0.32));
   --separator: light-dark(rgb(60 60 67 / 0.2), rgb(150 150 160 / 0.28));
   --sys-blue: light-dark(#0071e3, #0a84ff);
+  --sys-orange: light-dark(#c93400, #ff9f0a);
+}
+
+@media (width >= 64rem) {
+  :root {
+    --spacing-gutter: 2.5rem;
+  }
 }
 
 html {
   scrollbar-gutter: stable;
+  scroll-padding-top: 4rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -50,6 +87,16 @@ body {
   overflow-x: clip;
   background: var(--bg);
   color: var(--label);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+}
+
+html:has(#menu[open]) {
+  overflow: hidden;
 }
 
 h1,
@@ -67,8 +114,39 @@ li {
   background: color-mix(in oklab, var(--sys-blue) 30%, transparent);
 }
 
+/* Mobile drawer: a native modal <dialog> that slides in from the left. */
+#menu {
+  translate: -100% 0;
+  transition:
+    translate 0.3s,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+#menu[open] {
+  translate: 0 0;
+}
+#menu::backdrop {
+  background: transparent;
+  transition:
+    background 0.3s,
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+#menu[open]::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+@starting-style {
+  #menu[open] {
+    translate: -100% 0;
+  }
+  #menu[open]::backdrop {
+    background: transparent;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  * {
+  *,
+  ::backdrop {
     transition-timing-function: var(--ease-out);
   }
 }
@@ -76,7 +154,8 @@ li {
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
-  ::after {
+  ::after,
+  ::backdrop {
     transition-duration: 0.01ms !important;
   }
 }

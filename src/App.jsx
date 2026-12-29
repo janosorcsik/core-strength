@@ -1,16 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { EXERCISES, CATEGORY_META } from "./data/exercises.js";
 import ExerciseView from "./components/ExerciseView.jsx";
+import Icon from "./components/Icon.jsx";
 
-/** @type {import("./data/exercises.js").Category[]} */
-const CATEGORY_ORDER = [
-  "core",
-  "dumbbell",
-  "posture",
-  "lowerback",
-  "mobility",
-  "recovery",
-];
+const CATEGORIES = /** @type {import("./data/exercises.js").Category[]} */ (
+  Object.keys(CATEGORY_META)
+);
 
 // The active exercise lives in the URL hash (#dead-bug) so it survives
 // reloads, can be bookmarked, and works with the Back button.
@@ -18,8 +13,6 @@ function idFromHash() {
   const id = window.location.hash.slice(1);
   return EXERCISES.some((e) => e.id === id) ? id : EXERCISES[0].id;
 }
-
-const DESKTOP_QUERY = "(min-width: 64rem)";
 
 // The exercise list is taller than the screen. Scroll the sidebar itself (not
 // the page) when the active link is out of view.
@@ -41,43 +34,24 @@ function revealActiveLink(sidebar) {
 function Sidebar({ activeId, onClose }) {
   return (
     <>
-      <header
-        className={
-          onClose
-            ? "sticky top-0 z-10 -mx-3 flex items-center justify-between gap-1 bg-background px-6 pt-5 pb-3"
-            : "px-3"
-        }
-      >
-        <div>
-          <p className="text-sm font-semibold tracking-tight text-balance text-foreground">
-            Core Strength
-          </p>
-          <p className="mt-1 text-sm text-foreground-subtle">
-            Core training &amp; posture fixes
-          </p>
-        </div>
+      <header className="sticky top-0 z-10 flex h-15 items-center justify-between bg-background px-3 lg:static">
+        <p className="font-semibold text-foreground">Core Strength</p>
         {onClose && (
           <button
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="-mr-3 flex size-11 shrink-0 items-center justify-center rounded-lg text-foreground-secondary transition-colors duration-150 ease-out hover:bg-fill hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
+            className="-mr-3 grid size-11 place-items-center rounded-lg text-foreground-secondary focus-ring transition-colors duration-150 hover:bg-fill hover:text-foreground"
           >
-            <svg
-              viewBox="0 0 16 16"
-              className="size-4 fill-current"
-              aria-hidden="true"
-            >
-              <path d="M3.28 2.22 8 6.94l4.72-4.72 1.06 1.06L9.06 8l4.72 4.72-1.06 1.06L8 9.06l-4.72 4.72-1.06-1.06L6.94 8 2.22 3.28l1.06-1.06Z" />
-            </svg>
+            <Icon name="close" />
           </button>
         )}
       </header>
 
-      <nav aria-label="Exercises" className="mt-5">
-        {CATEGORY_ORDER.map((cat, ci) => (
-          <section key={cat} className={ci > 0 ? "mt-10" : ""}>
-            <h2 className="px-3 pb-2 text-sm text-foreground-subtle">
+      <nav aria-label="Exercises" className="mt-3 flex flex-col gap-6">
+        {CATEGORIES.map((cat) => (
+          <section key={cat}>
+            <h2 className="px-3 pb-1 text-xs text-foreground-subtle">
               {CATEGORY_META[cat].label}
             </h2>
             <ul>
@@ -91,7 +65,7 @@ function Sidebar({ activeId, onClose }) {
                       onClick={onClose}
                       aria-current={isActive ? "page" : undefined}
                       data-active={isActive || undefined}
-                      className="flex min-h-11 w-full items-center rounded-lg px-3 text-base text-foreground-secondary transition-colors duration-150 ease-out hover:text-foreground not-data-active:hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue data-active:bg-fill-strong data-active:font-medium data-active:text-foreground"
+                      className="flex min-h-11 items-center rounded-lg px-3 text-foreground-secondary focus-ring transition-colors duration-150 hover:text-foreground not-data-active:hover:bg-fill data-active:bg-fill-strong data-active:font-semibold data-active:text-foreground pointer-fine:min-h-9"
                     >
                       {e.name}
                     </a>
@@ -106,12 +80,32 @@ function Sidebar({ activeId, onClose }) {
   );
 }
 
+/** @param {{ exercise: import("./data/exercises.js").Exercise, dir: "prev" | "next" }} props */
+function Pager({ exercise, dir }) {
+  const next = dir === "next";
+  return (
+    <a
+      href={`#${exercise.id}`}
+      className={`flex min-h-11 items-center gap-1 rounded-lg border border-separator px-3 py-3 text-foreground focus-ring transition-colors duration-150 hover:bg-fill ${
+        next ? "col-start-2 flex-row-reverse text-right" : ""
+      }`}
+    >
+      <span className="text-foreground-subtle">
+        <Icon name={next ? "chevron-right" : "chevron-left"} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="sr-only">{next ? "Next: " : "Previous: "}</span>
+        {exercise.name}
+      </span>
+    </a>
+  );
+}
+
 export default function App() {
   const [activeId, setActiveId] = useState(idFromHash);
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuButtonRef = useRef(/** @type {HTMLButtonElement | null} */ (null));
   const sidebarRef = useRef(/** @type {HTMLElement | null} */ (null));
-  const drawerRef = useRef(/** @type {HTMLElement | null} */ (null));
+  const drawerRef = useRef(/** @type {HTMLDialogElement | null} */ (null));
   const index = EXERCISES.findIndex((e) => e.id === activeId);
   const active = EXERCISES[index];
   const prev = EXERCISES[index - 1];
@@ -135,47 +129,34 @@ export default function App() {
   }, [active]);
 
   // The drawer only exists below the lg breakpoint; close it if the window
-  // grows past it, otherwise the inert page behind it would stay locked.
+  // grows past it, otherwise the page behind it would stay inert.
   useEffect(() => {
-    const mq = window.matchMedia(DESKTOP_QUERY);
-    const onChange = () => {
-      if (mq.matches) setMenuOpen(false);
-    };
+    const mq = window.matchMedia("(min-width: 64rem)");
+    const onChange = () => mq.matches && setMenuOpen(false);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  // A native modal <dialog> handles Escape, focus trapping, making the page
+  // inert, and returning focus to the menu button on close.
   useEffect(() => {
-    if (!menuOpen) return;
     const drawer = drawerRef.current;
-    const menuButton = menuButtonRef.current;
-    /** @type {HTMLElement | null | undefined} */
-    const target =
-      drawer?.querySelector("[aria-current]") ??
-      drawer?.querySelector("button");
-    target?.focus({ preventScroll: true });
-    revealActiveLink(drawer);
-
-    const root = document.documentElement;
-    root.style.overflow = "hidden";
-
-    /** @param {KeyboardEvent} e */
-    const onKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      root.style.overflow = "";
-      menuButton?.focus({ preventScroll: true });
-    };
+    if (!drawer) return;
+    if (menuOpen && !drawer.open) {
+      drawer.showModal();
+      /** @type {HTMLElement | null} */ (
+        drawer.querySelector("[aria-current]")
+      )?.focus({ preventScroll: true });
+      revealActiveLink(drawer);
+    } else if (!menuOpen && drawer.open) {
+      drawer.close();
+    }
   }, [menuOpen]);
 
   return (
     <div className="min-h-dvh lg:flex">
       <a
         href="#main"
-        inert={menuOpen}
         onClick={(e) => {
           e.preventDefault();
           document.getElementById("main")?.focus();
@@ -184,97 +165,52 @@ export default function App() {
       >
         Skip to content
       </a>
-      <header
-        inert={menuOpen}
-        className="sticky top-0 z-30 flex items-center gap-2 border-b border-separator bg-background px-3 py-2 lg:hidden"
-      >
+
+      <header className="sticky top-0 z-30 flex h-15 items-center gap-1 border-b border-separator bg-background px-gutter lg:hidden">
         <button
-          ref={menuButtonRef}
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
           aria-expanded={menuOpen}
-          className="flex size-11 items-center justify-center rounded-lg text-foreground-secondary transition-colors duration-150 ease-out hover:bg-fill hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
+          className="-ml-3 grid size-11 place-items-center rounded-lg text-foreground-secondary focus-ring transition-colors duration-150 hover:bg-fill hover:text-foreground"
         >
-          <svg
-            viewBox="0 0 16 16"
-            className="size-4 fill-current"
-            aria-hidden="true"
-          >
-            <path d="M1 3h14v1.5H1V3Zm0 4.25h14v1.5H1v-1.5Zm0 4.25h14V13H1v-1.5Z" />
-          </svg>
+          <Icon name="menu" />
         </button>
-        <span className="text-sm font-semibold tracking-tight text-foreground">
-          Core Strength
-        </span>
+        <span className="font-semibold text-foreground">Core Strength</span>
       </header>
 
       <aside
         ref={sidebarRef}
-        className="hidden border-r border-separator px-3 py-5 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto"
+        className="hidden border-r border-separator px-3 pt-9 pb-12 lg:sticky lg:top-0 lg:block lg:h-dvh lg:w-72 lg:shrink-0 lg:overflow-y-auto"
       >
         <Sidebar activeId={activeId} />
       </aside>
 
-      <div
-        aria-hidden="true"
-        onClick={() => setMenuOpen(false)}
-        className={`fixed inset-0 z-40 bg-black/50 transition-opacity duration-300 lg:hidden ${
-          menuOpen ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-      />
-      <aside
+      <dialog
+        id="menu"
         ref={drawerRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Navigation"
-        inert={!menuOpen}
-        // Visibility only transitions on the way out. On the way in it must
-        // flip at once, or the drawer can't take focus when it opens.
-        className={`fixed inset-y-0 left-0 z-50 w-72 scroll-pt-20 overflow-y-auto border-r border-separator bg-background px-3 pb-5 duration-300 lg:hidden ${
-          menuOpen
-            ? "translate-x-0 transition-transform"
-            : "invisible -translate-x-full transition-all"
-        }`}
+        aria-label="Exercises"
+        onClose={() => setMenuOpen(false)}
+        onClick={(e) => e.target === e.currentTarget && setMenuOpen(false)}
+        className="fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-none scroll-pt-20 overflow-y-auto border-r border-separator bg-background text-foreground lg:hidden"
       >
-        <Sidebar activeId={activeId} onClose={() => setMenuOpen(false)} />
-      </aside>
+        <div className="min-h-full px-3 pb-12">
+          <Sidebar activeId={activeId} onClose={() => setMenuOpen(false)} />
+        </div>
+      </dialog>
 
       <main
         id="main"
         tabIndex={-1}
-        inert={menuOpen}
-        className="mx-auto w-full max-w-3xl flex-1 px-(--page-px) py-12 outline-none [--page-px:--spacing(4)] lg:[--page-px:--spacing(10)]"
+        className="mx-auto w-full max-w-3xl flex-1 px-gutter py-12 outline-none"
       >
         <ExerciseView key={active.id} exercise={active} />
         <nav
           aria-label="Previous and next exercise"
-          className="mt-12 flex items-stretch justify-between gap-4"
+          className="mt-12 grid max-w-prose grid-cols-2 gap-3"
         >
-          {prev ? (
-            <a
-              href={`#${prev.id}`}
-              className="flex min-h-11 flex-col rounded-lg px-3 py-2 hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
-            >
-              <span className="text-sm text-foreground-subtle">Previous</span>
-              <span className="text-base font-medium text-foreground">
-                {prev.name}
-              </span>
-            </a>
-          ) : (
-            <span />
-          )}
-          {next && (
-            <a
-              href={`#${next.id}`}
-              className="flex min-h-11 flex-col rounded-lg px-3 py-2 text-right hover:bg-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sys-blue"
-            >
-              <span className="text-sm text-foreground-subtle">Next</span>
-              <span className="text-base font-medium text-foreground">
-                {next.name}
-              </span>
-            </a>
-          )}
+          {prev && <Pager exercise={prev} dir="prev" />}
+          {next && <Pager exercise={next} dir="next" />}
         </nav>
       </main>
     </div>
