@@ -1,11 +1,22 @@
 # Core Strength
 
-A beginner-friendly library of core, posture, lower-back, mobility and recovery
-exercises. Every exercise uses only bodyweight, a pair of 10 kg dumbbells, and a
-foam roller / massage ball / roller stick set.
+A home training guide for building a stronger core, better posture and a
+pain-free lower back. It is for beginners who train at home with simple
+equipment: bodyweight, a pair of 10 kg dumbbells, and a foam roller, massage
+ball and roller stick.
 
-Each exercise page has a demonstration video, step-by-step instructions, form
-tips, where you should feel it, easier and harder variations, and a safety note.
+The guide has 32 exercises in six groups: core, dumbbell, posture, lower back,
+mobility and recovery. Each exercise page answers the questions you have
+mid-workout:
+
+- **How?** A demonstration video and numbered steps.
+- **How much and how often?** Sets, reps or hold time, and how many times a week.
+- **Am I doing it right?** Form tips, breathing, and where you should feel it.
+- **Is it too hard or too easy?** An easier and a harder variation.
+- **Is it safe?** A safety note on what to watch out for.
+
+It is a static, single-page React app with no backend or account. Each exercise
+has its own link, so you can bookmark or share it.
 
 ## Development
 
